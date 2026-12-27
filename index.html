@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Derix1009 Repo</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #0a0d1a;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(108, 92, 231, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(0, 168, 255, 0.22) 0%, transparent 45%);
+      color: #f4f6fb;
+      min-height: 100vh;
+      padding: 28px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 460px;
+    }
+    .card {
+      background: rgba(20, 25, 45, 0.78);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      margin-bottom: 16px;
+    }
+    .icon {
+      width: 88px;
+      height: 88px;
+      border-radius: 22px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 8px 24px rgba(108, 92, 231, 0.35);
+      background: #11162a;
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      margin-bottom: 6px;
+    }
+    .sub {
+      color: #9aa5c4;
+      font-size: 14px;
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+    .badges {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(124, 108, 255, 0.18);
+      border: 1px solid rgba(124, 108, 255, 0.35);
+      color: #c8c2ff;
+    }
+    .url-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(9, 12, 24, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 8px 8px 8px 12px;
+      margin-bottom: 16px;
+    }
+    .url-text {
+      flex: 1;
+      font-size: 12px;
+      color: #6ab4ff;
+      text-align: left;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .copy-btn {
+      border: none;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .btn-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: transform 0.12s, opacity 0.15s;
+    }
+    .btn:active { transform: scale(0.98); opacity: 0.85; }
+    .cydia { background: linear-gradient(135deg, #8e583b, #693f29); }
+    .sileo { background: linear-gradient(135deg, #229df2, #156ec4); }
+    .zebra { background: linear-gradient(135deg, #323949, #202531); }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #8b96b8;
+      margin: 8px 4px 10px;
+    }
+    .pkg {
+      background: rgba(20, 25, 45, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      text-align: left;
+    }
+    .pkg-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+      gap: 8px;
+    }
+    .pkg-name { font-size: 16px; font-weight: 700; color: #fff; }
+    .pkg-meta {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: rgba(0, 168, 255, 0.16);
+      color: #7cc6ff;
+      white-space: nowrap;
+    }
+    .pkg-desc { font-size: 13px; color: #9aa5c4; line-height: 1.4; margin-bottom: 8px; }
+    .pkg-dl {
+      font-size: 12px;
+      font-weight: 600;
+      color: #7c6cff;
+      text-decoration: none;
+    }
+    .footer {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 12px;
+      color: #7a84a3;
+    }
+    .footer a { color: #7db4ff; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <img class="icon" src="CydiaIcon.png" alt="Repo" onerror="this.style.display='none'">
+      <h1>Derix1009 Repo</h1>
+      <p class="sub">Официальный репозиторий с твиками и нативными клиентами для iOS</p>
+      <div class="badges">
+        <span class="badge">armv7</span>
+        <span class="badge">arm64</span>
+        <span class="badge">iOS 6.0 – 16+</span>
+        <span class="badge">Rootful &amp; Rootless</span>
+      </div>
+      <div class="url-row">
+        <div class="url-text" id="url-box"></div>
+        <button class="copy-btn" id="copy-btn" onclick="copyRepo()">Копировать</button>
+      </div>
+      <div class="btn-grid">
+        <a class="btn cydia" id="btn-cydia" href="#">Добавить в Cydia</a>
+        <a class="btn sileo" id="btn-sileo" href="#">Добавить в Sileo</a>
+        <a class="btn zebra" id="btn-zebra" href="#">Добавить в Zebra</a>
+      </div>
+    </div>
+
+    <div class="section-title">Пакеты в репозитории</div>
+    <div id="pkg-list">
+      <div class="pkg"><div class="pkg-desc" style="margin:0">Загрузка списка пакетов...</div></div>
+    </div>
+
+    <div class="footer">
+      by <a href="https://github.com/Derix1009">Derix1009</a> • <a href="https://t.me/teacher_jailbreak">@teacher_jailbreak</a>
+    </div>
+  </div>
+
+  <script>
+    var u = window.location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
+    if (u.slice(-1) !== '/') u += '/';
+    document.getElementById('url-box').textContent = u;
+    document.getElementById('btn-cydia').href = 'cydia://url/https://cydia.saurik.com/api/share#?source=' + u;
+    document.getElementById('btn-sileo').href = 'sileo://source/' + u;
+    document.getElementById('btn-zebra').href = 'zbra://sources/add/' + u;
+
+    function copyRepo() {
+      var btn = document.getElementById('copy-btn');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(u);
+      } else {
+        var inp = document.createElement('input');
+        inp.value = u;
+        document.body.appendChild(inp);
+        inp.select();
+        document.execCommand('copy');
+        document.body.removeChild(inp);
+      }
+      btn.textContent = 'Готово!';
+      setTimeout(function() { btn.textContent = 'Копировать'; }, 1500);
+    }
+
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', 'Packages', true);
+    xhr.onreadystatechange = function() {
+      if (xhr.readyState !== 4) return;
+      var box = document.getElementById('pkg-list');
+      if (xhr.status !== 200 || !xhr.responseText.trim()) {
+        box.innerHTML = '<div class="pkg"><div class="pkg-desc" style="margin:0">Пакеты пока не добавлены.</div></div>';
+        return;
+      }
+      var blocks = xhr.responseText.trim().split(/\n\s*\n/);
+      var html = '';
+      for (var i = 0; i < blocks.length; i++) {
+        var lines = blocks[i].split('\n');
+        var p = {};
+        for (var j = 0; j < lines.length; j++) {
+          var m = lines[j].match(/^([^:]+):\s*(.*)$/);
+          if (m) p[m[1]] = m[2];
+        }
+        var title = p.Name || p.Package || 'Package';
+        var ver = p.Version || '';
+        var arch = p.Architecture || '';
+        var desc = p.Description || '';
+        var file = p.Filename || '';
+        html += '<div class="pkg">';
+        html += '<div class="pkg-top"><span class="pkg-name">' + title + '</span><span class="pkg-meta">v' + ver + (arch ? ' • ' + arch : '') + '</span></div>';
+        if (desc) html += '<div class="pkg-desc">' + desc + '</div>';
+        if (file) html += '<a class="pkg-dl" href="' + file + '">Скачать .deb</a>';
+        html += '</div>';
+      }
+      box.innerHTML = html || '<div class="pkg"><div class="pkg-desc" style="margin:0">Список пуст.</div></div>';
+    };
+    xhr.send();
+  </script>
+</body>
+</html>
