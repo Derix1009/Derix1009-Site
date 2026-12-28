@@ -49,7 +49,6 @@
       padding: 0 20px;
     }
 
-    /* Навигация */
     header {
       position: sticky;
       top: 0;
@@ -128,7 +127,6 @@
       cursor: pointer;
     }
 
-    /* Главная страница */
     .hero {
       padding: 44px 0 28px;
     }
@@ -155,7 +153,6 @@
       margin: 26px 0 10px 4px;
     }
 
-    /* Карточки приложений */
     .apps-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -230,7 +227,6 @@
       border-top: 1px solid var(--separator);
     }
 
-    /* Кнопки iOS */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -263,7 +259,6 @@
       opacity: 0.85;
     }
 
-    /* Страница-меню конкретного приложения */
     .app-detail-view {
       display: none;
       padding: 28px 0 60px;
@@ -344,13 +339,13 @@
       margin-top: 6px;
     }
 
-    /* Галерея скриншотов 9:16 */
     .screenshots-row {
       display: flex;
       gap: 14px;
       overflow-x: auto;
       padding-bottom: 10px;
       scroll-snap-type: x mandatory;
+      min-height: 60px;
     }
 
     .screenshots-row::-webkit-scrollbar {
@@ -397,12 +392,12 @@
       background: var(--surface);
       border: 1px solid var(--separator);
       border-radius: 14px;
-      padding: 20px;
+      padding: 18px;
       color: var(--text-secondary);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
+      width: 100%;
     }
 
-    /* Сгруппированный список iOS (как в Профиле XShare) */
     .grouped-list {
       background: var(--surface);
       border: 1px solid var(--separator);
@@ -468,7 +463,6 @@
       line-height: 1.6;
     }
 
-    /* Лайтбокс для скриншота */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -539,7 +533,6 @@
   </header>
 
   <main class="container">
-    <!-- Главный экран -->
     <div class="home-view" id="homeView">
       <section class="hero">
         <h1>Разработки Derix1009</h1>
@@ -548,15 +541,10 @@
 
       <div class="section-header">Приложения</div>
       <section class="apps-grid">
-        <!-- MyiOSCountry -->
         <article class="app-card" onclick="openApp('MyiOSCountry')">
           <div>
             <div class="app-card-top">
-              <img
-                src="myioscountry.png"
-                alt="MyiOSCountry"
-                class="app-icon"
-              />
+              <img src="myioscountry.png" alt="MyiOSCountry" class="app-icon" />
               <div>
                 <div class="app-name">MyiOSCountry</div>
                 <div class="app-sub">Клиент форума «Моя Интернет Страна»</div>
@@ -564,7 +552,7 @@
               </div>
             </div>
             <p class="app-card-desc" style="margin-top: 14px;">
-              Лёгкий клиент форума myintcountry.ru: разделы, темы, ответы, личные сообщения и переключение между стилем iOS 6 и современным интерфейсом.
+              Нативный клиент myintcountry.ru: форум, лента, блоги, сообщества, друзья, уведомления, личные сообщения и стиль iOS 6 / iOS 7+.
             </p>
           </div>
           <div class="app-card-actions">
@@ -577,7 +565,6 @@
           </div>
         </article>
 
-        <!-- XShare-iOS -->
         <article class="app-card" onclick="openApp('XShare-iOS')">
           <div>
             <div class="app-card-top">
@@ -609,7 +596,6 @@
       </section>
     </div>
 
-    <!-- Отдельное меню приложения -->
     <div class="app-detail-view" id="appDetailView"></div>
   </main>
 
@@ -621,7 +607,6 @@
     </span>
   </footer>
 
-  <!-- Увеличение скриншота -->
   <div class="lightbox" id="lightbox" onclick="closeLightbox()">
     <img id="lightboxImg" src="" alt="Скриншот" />
   </div>
@@ -630,6 +615,7 @@
     const APPS = {
       MyiOSCountry: {
         name: "MyiOSCountry",
+        slug: "myioscountry",
         subtitle: "Клиент форума «Моя Интернет Страна»",
         icon: "myioscountry.png",
         fallbackIcon: "",
@@ -641,23 +627,20 @@
           { k: "Совместимость", v: "iOS 6.0 – 16+" },
           { k: "Архитектуры", v: "armv7 / arm64" },
           { k: "Размер IPA", v: "< 150 КБ" },
-          { k: "Язык", v: "Objective-C" }
+          { k: "URL-схема", v: "myioscountry://" }
         ],
         description:
-          "Нативный клиент для форума myintcountry.ru, написанный на чистом Objective-C без сторонних библиотек. Работает плавно на старых iPhone 3G, 4S и 5s, а также адаптирован под современные экраны.",
+          "Нативный клиент для форума myintcountry.ru, написанный на чистом Objective-C без сторонних библиотек. Поддерживает форум, ленту, блоги, сообщества, друзей, уведомления, личные сообщения и плавно работает даже на старых iPhone 3G, 4S и 5s.",
         features: [
-          { t: "Форум", s: "Категории, разделы, темы, ответы и создание новых тем" },
-          { t: "Личные сообщения", s: "Список диалогов, чтение переписки и отправка сообщений" },
-          { t: "Стили интерфейса", s: "Современный (iOS 7+) и Скевоморфизм (iOS 6), светлая/тёмная темы" },
-          { t: "Серверы и профиль", s: "Авторизация, статистика профиля, основной и резервный сервер" }
+          { t: "Форум и поиск", s: "Разделы, темы, подписки, репутация +/-, ответы и автопереход на последнюю страницу" },
+          { t: "Лента, блоги и сообщества", s: "Общая активность, комментарии, записи в блогах и сообществах" },
+          { t: "Друзья и уведомления", s: "Список друзей с онлайн-статусом, заявки в друзья и центр уведомлений" },
+          { t: "Личные сообщения и бейдж", s: "Диалоги, переписка, бейдж непрочитанных ЛС на иконке приложения" },
+          { t: "Профиль и стили", s: "Редактирование профиля в настройках, стиль iOS 6 и iOS 7+, светлая/тёмная темы" }
         ],
         installNote:
           "С джейлбрейком: установка через Filza, 3uTools или iFunBox (требуется AppSync Unified). На iOS 14–16 можно установить через TrollStore, Sideloadly или AltStore.",
-        screenshots: [
-          { src: "screenshots/myioscountry-1.png", label: "Разделы форума" },
-          { src: "screenshots/myioscountry-2.png", label: "Темы и сообщения" },
-          { src: "screenshots/myioscountry-3.png", label: "Профиль и настройки" }
-        ],
+        shotLabels: ["Форум и разделы", "Темы и общение", "Лента и сообщества", "Друзья", "Профиль", "Настройки"],
         fallbackDownloads: [
           {
             name: "MyiOSCountry (.ipa)",
@@ -670,6 +653,7 @@
 
       "XShare-iOS": {
         name: "XShare-iOS",
+        slug: "xshare",
         subtitle: "Обмен файлами и чат по локальной сети Wi-Fi",
         icon: "xshare.png",
         fallbackIcon: "https://raw.githubusercontent.com/Derix1009/XShare-iOS/main/xshare_logo.png",
@@ -693,11 +677,7 @@
         ],
         installNote:
           "Для iPhone 4/4s/5/5c (iOS 5–10) скачивайте сборку Legacy (armv7), для iOS 11+ — Modern (arm64). На iOS 14+ разрешите доступ к «Локальной сети».",
-        screenshots: [
-          { src: "screenshots/xshare-1.png", label: "Отправка файлов" },
-          { src: "screenshots/xshare-2.png", label: "Локальный чат" },
-          { src: "screenshots/xshare-3.png", label: "Профиль и настройки" }
-        ],
+        shotLabels: ["Отправка файлов", "Локальный чат", "Профиль и настройки", "Скриншот 4", "Скриншот 5", "Скриншот 6"],
         fallbackDownloads: [
           {
             name: "XShare Modern (arm64, iOS 11+)",
@@ -716,6 +696,8 @@
     };
 
     const releasesCache = {};
+    const githubFilesCache = {};
+    let renderToken = 0;
 
     function escapeHtml(str) {
       if (!str) return "";
@@ -727,7 +709,6 @@
         .replace(/'/g, "&#039;");
     }
 
-    // Тема
     const themeBtn = document.getElementById("themeBtn");
     function applyTheme(t) {
       document.documentElement.setAttribute("data-theme", t);
@@ -755,6 +736,134 @@
       }
     }
 
+    function checkImageExists(url) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(url);
+        img.onerror = () => resolve(null);
+        img.src = url;
+      });
+    }
+
+    // Поиск скриншотов через GitHub API (если сайт на GitHub Pages или скриншоты лежат в папке screenshots самого репо)
+    async function findScreenshotsViaGitHub(appKey) {
+      if (githubFilesCache[appKey]) return githubFilesCache[appKey];
+      const app = APPS[appKey];
+      const found = [];
+      const reposToCheck = [app.repo];
+
+      if (location.hostname.endsWith(".github.io")) {
+        const owner = location.hostname.replace(".github.io", "");
+        const parts = location.pathname.split("/").filter(Boolean);
+        const siteRepo = parts.length > 0 ? `${owner}/${parts[0]}` : `${owner}/${owner}.github.io`;
+        if (!reposToCheck.includes(siteRepo)) reposToCheck.unshift(siteRepo);
+      }
+
+      const imgExt = /\.(png|jpe?g|webp|gif)$/i;
+
+      for (const repo of reposToCheck) {
+        for (const folder of ["screenshots", `screenshots/${app.slug}`]) {
+          try {
+            const res = await fetch(`https://api.github.com/repos/${repo}/contents/${folder}`);
+            if (!res.ok) continue;
+            const files = await res.json();
+            if (!Array.isArray(files)) continue;
+
+            files.forEach((f) => {
+              if (f.type !== "file" || !imgExt.test(f.name)) return;
+              const lower = f.name.toLowerCase();
+              const isSiteRepo = repo !== app.repo;
+              const matchesApp =
+                !isSiteRepo ||
+                folder.includes(app.slug) ||
+                lower.includes(app.slug) ||
+                (appKey === "MyiOSCountry" && lower.includes("mic"));
+
+              if (matchesApp && f.download_url) {
+                found.push(f.download_url);
+              }
+            });
+          } catch (_) {}
+        }
+        if (found.length > 0) break;
+      }
+
+      githubFilesCache[appKey] = found;
+      return found;
+    }
+
+    // Локальный поиск по всем популярным расширениям и путям
+    async function findLocalScreenshots(appKey) {
+      const app = APPS[appKey];
+      const slug = app.slug;
+      const exts = ["png", "PNG", "jpg", "JPG", "jpeg", "JPEG", "webp"];
+      const prefixes =
+        appKey === "MyiOSCountry"
+          ? [`screenshots/${slug}-`, `screenshots/${slug}_`, `screenshots/MyiOSCountry-`, `${slug}-`, `${slug}_`]
+          : [`screenshots/${slug}-`, `screenshots/${slug}_`, `screenshots/XShare-`, `${slug}-`, `${slug}_`];
+
+      const results = [];
+      const slots = [1, 2, 3, 4, 5, 6];
+
+      await Promise.all(
+        slots.map(async (num, idx) => {
+          for (const prefix of prefixes) {
+            for (const ext of exts) {
+              const url = `${prefix}${num}.${ext}`;
+              const ok = await checkImageExists(url);
+              if (ok) {
+                results[idx] = ok;
+                return;
+              }
+            }
+          }
+        })
+      );
+
+      return results.filter(Boolean);
+    }
+
+    async function loadScreenshotsInto(appKey, containerId, token) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      let urls = await findLocalScreenshots(appKey);
+      if (token !== renderToken) return;
+
+      if (urls.length === 0) {
+        urls = await findScreenshotsViaGitHub(appKey);
+        if (token !== renderToken) return;
+      }
+
+      const target = document.getElementById(containerId);
+      if (!target || token !== renderToken) return;
+
+      if (urls.length === 0) {
+        const slug = APPS[appKey].slug;
+        target.innerHTML = `
+          <div class="empty-shots">
+            Скриншоты не найдены. Положите файлы (<code>.png</code> или <code>.jpg</code>) в папку <code>screenshots/</code> с именами <code>${escapeHtml(slug)}-1.png</code>, <code>${escapeHtml(slug)}-2.png</code> и т.д. (или в папку <code>screenshots/</code> репозитория <code>${escapeHtml(APPS[appKey].repo)}</code>).
+          </div>
+        `;
+        return;
+      }
+
+      const labels = APPS[appKey].shotLabels || [];
+      target.innerHTML = urls
+        .map((src, i) => {
+          const label = labels[i] || `Скриншот ${i + 1}`;
+          return `
+            <div class="shot-wrap">
+              <div class="shot-frame" onclick="openLightbox('${escapeHtml(src)}')">
+                <img src="${escapeHtml(src)}" alt="${escapeHtml(label)}" />
+              </div>
+              <span class="shot-label">${escapeHtml(label)}</span>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
     function openLightbox(src) {
       const lb = document.getElementById("lightbox");
       document.getElementById("lightboxImg").src = src;
@@ -766,6 +875,7 @@
     }
 
     function goHome() {
+      renderToken++;
       document.getElementById("homeView").classList.remove("hidden");
       document.getElementById("appDetailView").classList.remove("active");
       document.getElementById("backBtn").classList.remove("visible");
@@ -780,6 +890,7 @@
       const app = APPS[appKey];
       if (!app) return;
 
+      const myToken = ++renderToken;
       document.getElementById("homeView").classList.add("hidden");
       const view = document.getElementById("appDetailView");
       view.classList.add("active");
@@ -793,6 +904,7 @@
         : "";
 
       const render = (release) => {
+        if (myToken !== renderToken) return;
         let downloads = app.fallbackDownloads;
         let versionLabel = "Релизы на GitHub";
         let primaryUrl = app.releasesUrl;
@@ -801,9 +913,10 @@
           versionLabel = release.tag_name ? `Версия ${release.tag_name}` : "Последний релиз";
           if (Array.isArray(release.assets) && release.assets.length > 0) {
             downloads = release.assets.map((asset) => {
-              const sizeText = asset.size > 1024 * 1024
-                ? `${(asset.size / (1024 * 1024)).toFixed(1)} МБ`
-                : `${Math.max(1, Math.round(asset.size / 1024))} КБ`;
+              const sizeText =
+                asset.size > 1024 * 1024
+                  ? `${(asset.size / (1024 * 1024)).toFixed(1)} МБ`
+                  : `${Math.max(1, Math.round(asset.size / 1024))} КБ`;
               return {
                 name: asset.name,
                 sub: `${sizeText} · Скачиваний: ${asset.download_count || 0}`,
@@ -816,6 +929,11 @@
             primaryUrl = release.html_url;
           }
         }
+
+        // Сохраняем уже найденные скриншоты при обновлении блока версий
+        const prevShots = document.getElementById("shotsContainer");
+        const existingShotsHtml =
+          prevShots && prevShots.querySelector(".shot-wrap") ? prevShots.innerHTML : null;
 
         view.innerHTML = `
           <div class="app-switcher">
@@ -839,18 +957,7 @@
 
           <div class="section-header">Скриншоты</div>
           <div class="screenshots-row" id="shotsContainer">
-            ${app.screenshots.map((s) => `
-              <div class="shot-wrap">
-                <div class="shot-frame" onclick="openLightbox('${escapeHtml(s.src)}')">
-                  <img
-                    src="${escapeHtml(s.src)}"
-                    alt="${escapeHtml(s.label)}"
-                    onerror="this.closest('.shot-wrap').remove(); checkEmptyShots();"
-                  />
-                </div>
-                <span class="shot-label">${escapeHtml(s.label)}</span>
-              </div>
-            `).join("")}
+            ${existingShotsHtml || `<div class="empty-shots">Поиск скриншотов...</div>`}
           </div>
 
           <div class="section-header">Описание</div>
@@ -914,16 +1021,11 @@
       };
 
       render(releasesCache[appKey] || null);
-      const release = await fetchLatestRelease(appKey);
-      if (release && location.hash === `#app=${encodeURIComponent(appKey)}`) {
-        render(release);
-      }
-    }
+      loadScreenshotsInto(appKey, "shotsContainer", myToken);
 
-    function checkEmptyShots() {
-      const box = document.getElementById("shotsContainer");
-      if (box && box.children.length === 0) {
-        box.outerHTML = `<div class="empty-shots">Скриншоты для этого приложения пока не добавлены в папку <code>screenshots/</code>.</div>`;
+      const release = await fetchLatestRelease(appKey);
+      if (release && myToken === renderToken) {
+        render(release);
       }
     }
 
@@ -934,6 +1036,10 @@
     if (location.hash.startsWith("#app=")) {
       const target = decodeURIComponent(location.hash.slice(5));
       if (APPS[target]) openApp(target);
+    }
+  </script>
+</body>
+</html>
     }
   </script>
 </body>
