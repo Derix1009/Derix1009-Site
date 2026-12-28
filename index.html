@@ -1,265 +1,940 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-  <title>Derix1009 Repo</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Derix1009 — Приложения для iOS</title>
+  <meta name="description" content="Приложения для iOS от Derix1009: MyiOSCountry и XShare-iOS." />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #000000;
+      --surface: #1c1c1e;
+      --surface-hover: #242426;
+      --separator: #2c2c2e;
+      --text: #ffffff;
+      --text-secondary: #8e8e93;
+      --accent: #0a84ff;
+      --accent-hover: #2b95ff;
+    }
+
+    [data-theme="light"] {
+      --bg: #f2f2f7;
+      --surface: #ffffff;
+      --surface-hover: #f7f7fa;
+      --separator: #e5e5ea;
+      --text: #000000;
+      --text-secondary: #6e6e73;
+      --accent: #007aff;
+      --accent-hover: #0066d6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: #0a0d1a;
-      background-image:
-        radial-gradient(circle at 15% 20%, rgba(108, 92, 231, 0.28) 0%, transparent 45%),
-        radial-gradient(circle at 85% 75%, rgba(0, 168, 255, 0.22) 0%, transparent 45%);
-      color: #f4f6fb;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
       min-height: 100vh;
-      padding: 28px 16px 40px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
     }
-    .wrap {
-      width: 100%;
-      max-width: 460px;
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 20px;
     }
-    .card {
-      background: rgba(20, 25, 45, 0.78);
-      -webkit-backdrop-filter: blur(18px);
-      backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 24px;
-      padding: 28px 22px;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-      margin-bottom: 16px;
+
+    /* Навигация */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--bg) 85%, transparent);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--separator);
     }
-    .icon {
-      width: 88px;
-      height: 88px;
-      border-radius: 22px;
-      margin-bottom: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: 0 8px 24px rgba(108, 92, 231, 0.35);
-      background: #11162a;
-    }
-    h1 {
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: -0.3px;
-      margin-bottom: 6px;
-    }
-    .sub {
-      color: #9aa5c4;
-      font-size: 14px;
-      line-height: 1.45;
-      margin-bottom: 14px;
-    }
-    .badges {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 18px;
-    }
-    .badge {
-      font-size: 12px;
-      font-weight: 600;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: rgba(124, 108, 255, 0.18);
-      border: 1px solid rgba(124, 108, 255, 0.35);
-      color: #c8c2ff;
-    }
-    .url-row {
+
+    .nav {
+      height: 56px;
       display: flex;
       align-items: center;
-      gap: 8px;
-      background: rgba(9, 12, 24, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 14px;
-      padding: 8px 8px 8px 12px;
-      margin-bottom: 16px;
+      justify-content: space-between;
+      gap: 12px;
     }
-    .url-text {
-      flex: 1;
-      font-size: 12px;
-      color: #6ab4ff;
-      text-align: left;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
-    .copy-btn {
+
+    .back-btn {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      background: none;
       border: none;
-      background: rgba(255, 255, 255, 0.1);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 7px 11px;
-      border-radius: 9px;
+      color: var(--accent);
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+
+    .back-btn.visible {
+      display: inline-flex;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.015em;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-link {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+    }
+
+    .theme-btn {
+      background: var(--surface);
+      border: 1px solid var(--separator);
+      color: var(--text);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 500;
       cursor: pointer;
     }
-    .btn-grid {
+
+    /* Главная страница */
+    .hero {
+      padding: 44px 0 28px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 4vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.04rem;
+      max-width: 640px;
+    }
+
+    .section-header {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      margin: 26px 0 10px 4px;
+    }
+
+    /* Карточки приложений */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .app-card {
+      background: var(--surface);
+      border: 1px solid var(--separator);
+      border-radius: 18px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-    }
-    .btn {
-      display: block;
-      width: 100%;
-      padding: 13px 16px;
-      border-radius: 14px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 15px;
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      transition: transform 0.12s, opacity 0.15s;
-    }
-    .btn:active { transform: scale(0.98); opacity: 0.85; }
-    .cydia { background: linear-gradient(135deg, #8e583b, #693f29); }
-    .sileo { background: linear-gradient(135deg, #229df2, #156ec4); }
-    .zebra { background: linear-gradient(135deg, #323949, #202531); }
-
-    .section-title {
-      font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: #8b96b8;
-      margin: 8px 4px 10px;
-    }
-    .pkg {
-      background: rgba(20, 25, 45, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 16px;
-      padding: 14px 16px;
-      margin-bottom: 10px;
-      text-align: left;
-    }
-    .pkg-top {
-      display: flex;
       justify-content: space-between;
+      gap: 18px;
+      cursor: pointer;
+      transition: background-color 0.15s;
+    }
+
+    .app-card:hover {
+      background: var(--surface-hover);
+    }
+
+    .app-card-top {
+      display: flex;
       align-items: center;
-      margin-bottom: 4px;
+      gap: 16px;
+    }
+
+    .app-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 22%;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid var(--separator);
+      background: #000;
+    }
+
+    .app-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .app-sub {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-top: 2px;
+    }
+
+    .app-compat {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      background: var(--bg);
+      border: 1px solid var(--separator);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .app-card-desc {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    .app-card-actions {
+      display: flex;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--separator);
+    }
+
+    /* Кнопки iOS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.15s, opacity 0.15s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--separator);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      opacity: 0.85;
+    }
+
+    /* Страница-меню конкретного приложения */
+    .app-detail-view {
+      display: none;
+      padding: 28px 0 60px;
+    }
+
+    .app-detail-view.active {
+      display: block;
+    }
+
+    .home-view.hidden {
+      display: none;
+    }
+
+    .app-switcher {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--separator);
+      border-radius: 10px;
+      padding: 3px;
+      margin-bottom: 24px;
+    }
+
+    .switcher-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .switcher-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .detail-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+
+    .detail-identity {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .detail-icon {
+      width: 92px;
+      height: 92px;
+      border-radius: 22%;
+      object-fit: cover;
+      border: 1px solid var(--separator);
+      background: #000;
+    }
+
+    .detail-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .detail-subtitle {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      margin-top: 2px;
+    }
+
+    .detail-version {
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      margin-top: 6px;
+    }
+
+    /* Галерея скриншотов 9:16 */
+    .screenshots-row {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      scroll-snap-type: x mandatory;
+    }
+
+    .screenshots-row::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .screenshots-row::-webkit-scrollbar-thumb {
+      background: var(--separator);
+      border-radius: 999px;
+    }
+
+    .shot-wrap {
+      flex: 0 0 210px;
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
       gap: 8px;
     }
-    .pkg-name { font-size: 16px; font-weight: 700; color: #fff; }
-    .pkg-meta {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 8px;
-      background: rgba(0, 168, 255, 0.16);
-      color: #7cc6ff;
-      white-space: nowrap;
+
+    .shot-frame {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--separator);
+      background: var(--surface);
+      cursor: zoom-in;
     }
-    .pkg-desc { font-size: 13px; color: #9aa5c4; line-height: 1.4; margin-bottom: 8px; }
-    .pkg-dl {
-      font-size: 12px;
+
+    .shot-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .shot-label {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    .empty-shots {
+      background: var(--surface);
+      border: 1px solid var(--separator);
+      border-radius: 14px;
+      padding: 20px;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    /* Сгруппированный список iOS (как в Профиле XShare) */
+    .grouped-list {
+      background: var(--surface);
+      border: 1px solid var(--separator);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .list-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--separator);
+    }
+
+    .list-row:last-child {
+      border-bottom: none;
+    }
+
+    .list-row-link {
+      text-decoration: none;
+      color: var(--text);
+      transition: background-color 0.15s;
+    }
+
+    .list-row-link:hover {
+      background: var(--surface-hover);
+    }
+
+    .row-title {
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .row-sub {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .row-value {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .row-action {
+      color: var(--accent);
       font-weight: 600;
-      color: #7c6cff;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .desc-box {
+      background: var(--surface);
+      border: 1px solid var(--separator);
+      border-radius: 14px;
+      padding: 16px;
+      font-size: 0.95rem;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Лайтбокс для скриншота */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-height: 90vh;
+      max-width: 100%;
+      border-radius: 16px;
+      border: 1px solid #2c2c2e;
+    }
+
+    footer {
+      border-top: 1px solid var(--separator);
+      margin-top: 56px;
+      padding: 22px 0 36px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+    }
+
+    footer a {
+      color: var(--text-secondary);
       text-decoration: none;
     }
-    .footer {
-      text-align: center;
-      margin-top: 14px;
-      font-size: 12px;
-      color: #7a84a3;
+
+    footer a:hover {
+      color: var(--text);
     }
-    .footer a { color: #7db4ff; text-decoration: none; }
+
+    @media (max-width: 720px) {
+      .apps-grid {
+        grid-template-columns: 1fr;
+      }
+      .shot-wrap {
+        flex: 0 0 180px;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="card">
-      <img class="icon" src="CydiaIcon.png" alt="Repo" onerror="this.style.display='none'">
-      <h1>Derix1009 Repo</h1>
-      <p class="sub">Официальный репозиторий с твиками и нативными клиентами для iOS</p>
-      <div class="badges">
-        <span class="badge">armv7</span>
-        <span class="badge">arm64</span>
-        <span class="badge">iOS 6.0 – 16+</span>
-        <span class="badge">Rootful &amp; Rootless</span>
+  <header>
+    <div class="container nav">
+      <div class="nav-left">
+        <button type="button" class="back-btn" id="backBtn" onclick="goHome()">‹ Назад</button>
+        <a href="#" class="brand" id="brandLink" onclick="goHome(); return false;">Derix1009</a>
       </div>
-      <div class="url-row">
-        <div class="url-text" id="url-box"></div>
-        <button class="copy-btn" id="copy-btn" onclick="copyRepo()">Копировать</button>
+      <div class="nav-right">
+        <a href="https://github.com/Derix1009" target="_blank" rel="noopener noreferrer" class="nav-link">GitHub</a>
+        <a href="https://t.me/teacher_jailbreak" target="_blank" rel="noopener noreferrer" class="nav-link">Telegram</a>
+        <button type="button" class="theme-btn" id="themeBtn">Светлая</button>
       </div>
-      <div class="btn-grid">
-        <a class="btn cydia" id="btn-cydia" href="#">Добавить в Cydia</a>
-        <a class="btn sileo" id="btn-sileo" href="#">Добавить в Sileo</a>
-        <a class="btn zebra" id="btn-zebra" href="#">Добавить в Zebra</a>
-      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Главный экран -->
+    <div class="home-view" id="homeView">
+      <section class="hero">
+        <h1>Разработки Derix1009</h1>
+        <p>Нативные iOS-приложения на Objective-C и UIKit для классических устройств (iOS 5/6+) и современных моделей iPhone и iPad.</p>
+      </section>
+
+      <div class="section-header">Приложения</div>
+      <section class="apps-grid">
+        <!-- MyiOSCountry -->
+        <article class="app-card" onclick="openApp('MyiOSCountry')">
+          <div>
+            <div class="app-card-top">
+              <img
+                src="myioscountry.png"
+                alt="MyiOSCountry"
+                class="app-icon"
+              />
+              <div>
+                <div class="app-name">MyiOSCountry</div>
+                <div class="app-sub">Клиент форума «Моя Интернет Страна»</div>
+                <span class="app-compat">iOS 6.0 – 16+ · &lt; 150 КБ</span>
+              </div>
+            </div>
+            <p class="app-card-desc" style="margin-top: 14px;">
+              Лёгкий клиент форума myintcountry.ru: разделы, темы, ответы, личные сообщения и переключение между стилем iOS 6 и современным интерфейсом.
+            </p>
+          </div>
+          <div class="app-card-actions">
+            <button type="button" class="btn btn-primary" onclick="event.stopPropagation(); openApp('MyiOSCountry')">
+              Открыть
+            </button>
+            <a href="https://github.com/Derix1009/MyiOSCountry/releases" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" onclick="event.stopPropagation()">
+              Скачать
+            </a>
+          </div>
+        </article>
+
+        <!-- XShare-iOS -->
+        <article class="app-card" onclick="openApp('XShare-iOS')">
+          <div>
+            <div class="app-card-top">
+              <img
+                src="xshare.png"
+                alt="XShare-iOS"
+                class="app-icon"
+                onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/Derix1009/XShare-iOS/main/xshare_logo.png';"
+              />
+              <div>
+                <div class="app-name">XShare-iOS</div>
+                <div class="app-sub">Обмен файлами и чат по Wi-Fi</div>
+                <span class="app-compat">iOS 5.0 – 27.x · Android / Windows</span>
+              </div>
+            </div>
+            <p class="app-card-desc" style="margin-top: 14px;">
+              Локальная передача фото, видео и документов без интернета и регистрации, QR-подключение, локальный чат и темы оформления (Классический, Liquid Glass, iOS 6).
+            </p>
+          </div>
+          <div class="app-card-actions">
+            <button type="button" class="btn btn-primary" onclick="event.stopPropagation(); openApp('XShare-iOS')">
+              Открыть
+            </button>
+            <a href="https://github.com/Derix1009/XShare-iOS/releases" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" onclick="event.stopPropagation()">
+              Скачать
+            </a>
+          </div>
+        </article>
+      </section>
     </div>
 
-    <div class="section-title">Пакеты в репозитории</div>
-    <div id="pkg-list">
-      <div class="pkg"><div class="pkg-desc" style="margin:0">Загрузка списка пакетов...</div></div>
-    </div>
+    <!-- Отдельное меню приложения -->
+    <div class="app-detail-view" id="appDetailView"></div>
+  </main>
 
-    <div class="footer">
-      by <a href="https://github.com/Derix1009">Derix1009</a> • <a href="https://t.me/teacher_jailbreak">@teacher_jailbreak</a>
-    </div>
+  <footer class="container">
+    <span>© <span id="year"></span> Derix1009</span>
+    <span>
+      <a href="https://github.com/Derix1009" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+      <a href="https://t.me/teacher_jailbreak" target="_blank" rel="noopener noreferrer">Telegram</a>
+    </span>
+  </footer>
+
+  <!-- Увеличение скриншота -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="Скриншот" />
   </div>
 
   <script>
-    var u = window.location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
-    if (u.slice(-1) !== '/') u += '/';
-    document.getElementById('url-box').textContent = u;
-    document.getElementById('btn-cydia').href = 'cydia://url/https://cydia.saurik.com/api/share#?source=' + u;
-    document.getElementById('btn-sileo').href = 'sileo://source/' + u;
-    document.getElementById('btn-zebra').href = 'zbra://sources/add/' + u;
+    const APPS = {
+      MyiOSCountry: {
+        name: "MyiOSCountry",
+        subtitle: "Клиент форума «Моя Интернет Страна»",
+        icon: "myioscountry.png",
+        fallbackIcon: "",
+        repo: "Derix1009/MyiOSCountry",
+        githubUrl: "https://github.com/Derix1009/MyiOSCountry",
+        releasesUrl: "https://github.com/Derix1009/MyiOSCountry/releases",
+        extraLink: { label: "Открыть форум myintcountry.ru", url: "http://myintcountry.ru" },
+        specs: [
+          { k: "Совместимость", v: "iOS 6.0 – 16+" },
+          { k: "Архитектуры", v: "armv7 / arm64" },
+          { k: "Размер IPA", v: "< 150 КБ" },
+          { k: "Язык", v: "Objective-C" }
+        ],
+        description:
+          "Нативный клиент для форума myintcountry.ru, написанный на чистом Objective-C без сторонних библиотек. Работает плавно на старых iPhone 3G, 4S и 5s, а также адаптирован под современные экраны.",
+        features: [
+          { t: "Форум", s: "Категории, разделы, темы, ответы и создание новых тем" },
+          { t: "Личные сообщения", s: "Список диалогов, чтение переписки и отправка сообщений" },
+          { t: "Стили интерфейса", s: "Современный (iOS 7+) и Скевоморфизм (iOS 6), светлая/тёмная темы" },
+          { t: "Серверы и профиль", s: "Авторизация, статистика профиля, основной и резервный сервер" }
+        ],
+        installNote:
+          "С джейлбрейком: установка через Filza, 3uTools или iFunBox (требуется AppSync Unified). На iOS 14–16 можно установить через TrollStore, Sideloadly или AltStore.",
+        screenshots: [
+          { src: "screenshots/myioscountry-1.png", label: "Разделы форума" },
+          { src: "screenshots/myioscountry-2.png", label: "Темы и сообщения" },
+          { src: "screenshots/myioscountry-3.png", label: "Профиль и настройки" }
+        ],
+        fallbackDownloads: [
+          {
+            name: "MyiOSCountry (.ipa)",
+            sub: "Перейти к последнему релизу на GitHub",
+            url: "https://github.com/Derix1009/MyiOSCountry/releases/latest",
+            badge: "Скачать"
+          }
+        ]
+      },
 
-    function copyRepo() {
-      var btn = document.getElementById('copy-btn');
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(u);
-      } else {
-        var inp = document.createElement('input');
-        inp.value = u;
-        document.body.appendChild(inp);
-        inp.select();
-        document.execCommand('copy');
-        document.body.removeChild(inp);
+      "XShare-iOS": {
+        name: "XShare-iOS",
+        subtitle: "Обмен файлами и чат по локальной сети Wi-Fi",
+        icon: "xshare.png",
+        fallbackIcon: "https://raw.githubusercontent.com/Derix1009/XShare-iOS/main/xshare_logo.png",
+        repo: "Derix1009/XShare-iOS",
+        githubUrl: "https://github.com/Derix1009/XShare-iOS",
+        releasesUrl: "https://github.com/Derix1009/XShare-iOS/releases",
+        extraLink: { label: "Сайт XShare", url: "https://xshareru.web.app/" },
+        specs: [
+          { k: "Совместимость", v: "iOS 5.0 – 27.x" },
+          { k: "Сборки", v: "Legacy (armv7) и Modern (arm64)" },
+          { k: "Платформы", v: "iOS, Android, Windows" },
+          { k: "Протокол", v: "Wi-Fi · Bonjour / XSH2 v3" }
+        ],
+        description:
+          "Передача фото (до 10 за раз), видео, документов и локальный чат по Wi-Fi без интернета, аккаунтов и регистрации. Автоматически находит устройства с XShare рядом и поддерживает сопряжение по QR-коду.",
+        features: [
+          { t: "Отправка и приём", s: "Фото, видео, файлы из iCloud/«Файлов» и папки Documents/XShare" },
+          { t: "Локальный чат", s: "Прямой обмен сообщениями в локальной сети без серверов" },
+          { t: "Сопряжение", s: "Автопоиск через Bonjour/mDNS, сканер QR и ввод кода вручную" },
+          { t: "Настройки и стили", s: "Классический, Liquid Glass или iOS 6, акцентные цвета, фильтр форматов" }
+        ],
+        installNote:
+          "Для iPhone 4/4s/5/5c (iOS 5–10) скачивайте сборку Legacy (armv7), для iOS 11+ — Modern (arm64). На iOS 14+ разрешите доступ к «Локальной сети».",
+        screenshots: [
+          { src: "screenshots/xshare-1.png", label: "Отправка файлов" },
+          { src: "screenshots/xshare-2.png", label: "Локальный чат" },
+          { src: "screenshots/xshare-3.png", label: "Профиль и настройки" }
+        ],
+        fallbackDownloads: [
+          {
+            name: "XShare Modern (arm64, iOS 11+)",
+            sub: "Актуальная сборка для современных устройств",
+            url: "https://github.com/Derix1009/XShare-iOS/releases/latest",
+            badge: "Скачать"
+          },
+          {
+            name: "XShare Legacy (armv7, iOS 5–10)",
+            sub: "Сборка для 32-битных iPhone и iPad",
+            url: "https://github.com/Derix1009/XShare-iOS/releases/latest",
+            badge: "Скачать"
+          }
+        ]
       }
-      btn.textContent = 'Готово!';
-      setTimeout(function() { btn.textContent = 'Копировать'; }, 1500);
+    };
+
+    const releasesCache = {};
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
     }
 
-    var xhr = new XMLHttpRequest();
-    xhr.open('GET', 'Packages', true);
-    xhr.onreadystatechange = function() {
-      if (xhr.readyState !== 4) return;
-      var box = document.getElementById('pkg-list');
-      if (xhr.status !== 200 || !xhr.responseText.trim()) {
-        box.innerHTML = '<div class="pkg"><div class="pkg-desc" style="margin:0">Пакеты пока не добавлены.</div></div>';
-        return;
+    // Тема
+    const themeBtn = document.getElementById("themeBtn");
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      localStorage.setItem("derix_theme", t);
+      themeBtn.textContent = t === "dark" ? "Светлая" : "Тёмная";
+    }
+    applyTheme(localStorage.getItem("derix_theme") || "dark");
+    themeBtn.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    async function fetchLatestRelease(appKey) {
+      if (releasesCache[appKey]) return releasesCache[appKey];
+      try {
+        const res = await fetch(`https://api.github.com/repos/${APPS[appKey].repo}/releases/latest`);
+        if (!res.ok) return null;
+        const data = await res.json();
+        releasesCache[appKey] = data;
+        return data;
+      } catch (_) {
+        return null;
       }
-      var blocks = xhr.responseText.trim().split(/\n\s*\n/);
-      var html = '';
-      for (var i = 0; i < blocks.length; i++) {
-        var lines = blocks[i].split('\n');
-        var p = {};
-        for (var j = 0; j < lines.length; j++) {
-          var m = lines[j].match(/^([^:]+):\s*(.*)$/);
-          if (m) p[m[1]] = m[2];
+    }
+
+    function openLightbox(src) {
+      const lb = document.getElementById("lightbox");
+      document.getElementById("lightboxImg").src = src;
+      lb.classList.add("open");
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+
+    function goHome() {
+      document.getElementById("homeView").classList.remove("hidden");
+      document.getElementById("appDetailView").classList.remove("active");
+      document.getElementById("backBtn").classList.remove("visible");
+      document.getElementById("brandLink").style.display = "inline";
+      if (location.hash.startsWith("#app=")) {
+        history.replaceState(null, "", location.pathname + location.search);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    async function openApp(appKey) {
+      const app = APPS[appKey];
+      if (!app) return;
+
+      document.getElementById("homeView").classList.add("hidden");
+      const view = document.getElementById("appDetailView");
+      view.classList.add("active");
+      document.getElementById("backBtn").classList.add("visible");
+      document.getElementById("brandLink").style.display = "none";
+      history.replaceState(null, "", `#app=${encodeURIComponent(appKey)}`);
+      window.scrollTo({ top: 0, behavior: "instant" });
+
+      const iconError = app.fallbackIcon
+        ? `onerror="this.onerror=null; this.src='${escapeHtml(app.fallbackIcon)}';"`
+        : "";
+
+      const render = (release) => {
+        let downloads = app.fallbackDownloads;
+        let versionLabel = "Релизы на GitHub";
+        let primaryUrl = app.releasesUrl;
+
+        if (release) {
+          versionLabel = release.tag_name ? `Версия ${release.tag_name}` : "Последний релиз";
+          if (Array.isArray(release.assets) && release.assets.length > 0) {
+            downloads = release.assets.map((asset) => {
+              const sizeText = asset.size > 1024 * 1024
+                ? `${(asset.size / (1024 * 1024)).toFixed(1)} МБ`
+                : `${Math.max(1, Math.round(asset.size / 1024))} КБ`;
+              return {
+                name: asset.name,
+                sub: `${sizeText} · Скачиваний: ${asset.download_count || 0}`,
+                url: asset.browser_download_url,
+                badge: "Скачать"
+              };
+            });
+            primaryUrl = release.assets[0].browser_download_url;
+          } else if (release.html_url) {
+            primaryUrl = release.html_url;
+          }
         }
-        var title = p.Name || p.Package || 'Package';
-        var ver = p.Version || '';
-        var arch = p.Architecture || '';
-        var desc = p.Description || '';
-        var file = p.Filename || '';
-        html += '<div class="pkg">';
-        html += '<div class="pkg-top"><span class="pkg-name">' + title + '</span><span class="pkg-meta">v' + ver + (arch ? ' • ' + arch : '') + '</span></div>';
-        if (desc) html += '<div class="pkg-desc">' + desc + '</div>';
-        if (file) html += '<a class="pkg-dl" href="' + file + '">Скачать .deb</a>';
-        html += '</div>';
+
+        view.innerHTML = `
+          <div class="app-switcher">
+            <button type="button" class="switcher-btn ${appKey === "MyiOSCountry" ? "active" : ""}" onclick="openApp('MyiOSCountry')">MyiOSCountry</button>
+            <button type="button" class="switcher-btn ${appKey === "XShare-iOS" ? "active" : ""}" onclick="openApp('XShare-iOS')">XShare-iOS</button>
+          </div>
+
+          <div class="detail-header">
+            <div class="detail-identity">
+              <img src="${escapeHtml(app.icon)}" alt="${escapeHtml(app.name)}" class="detail-icon" ${iconError} />
+              <div>
+                <h1 class="detail-title">${escapeHtml(app.name)}</h1>
+                <div class="detail-subtitle">${escapeHtml(app.subtitle)}</div>
+                <div class="detail-version">${escapeHtml(versionLabel)}</div>
+              </div>
+            </div>
+            <a href="${escapeHtml(primaryUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Скачать
+            </a>
+          </div>
+
+          <div class="section-header">Скриншоты</div>
+          <div class="screenshots-row" id="shotsContainer">
+            ${app.screenshots.map((s) => `
+              <div class="shot-wrap">
+                <div class="shot-frame" onclick="openLightbox('${escapeHtml(s.src)}')">
+                  <img
+                    src="${escapeHtml(s.src)}"
+                    alt="${escapeHtml(s.label)}"
+                    onerror="this.closest('.shot-wrap').remove(); checkEmptyShots();"
+                  />
+                </div>
+                <span class="shot-label">${escapeHtml(s.label)}</span>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="section-header">Описание</div>
+          <div class="desc-box">${escapeHtml(app.description)}</div>
+
+          <div class="section-header">Возможности</div>
+          <div class="grouped-list">
+            ${app.features.map((f) => `
+              <div class="list-row">
+                <div>
+                  <div class="row-title">${escapeHtml(f.t)}</div>
+                  <div class="row-sub">${escapeHtml(f.s)}</div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="section-header">Информация</div>
+          <div class="grouped-list">
+            ${app.specs.map((sp) => `
+              <div class="list-row">
+                <span class="row-title">${escapeHtml(sp.k)}</span>
+                <span class="row-value">${escapeHtml(sp.v)}</span>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="section-header">Скачать</div>
+          <div class="grouped-list">
+            ${downloads.map((d) => `
+              <a href="${escapeHtml(d.url)}" target="_blank" rel="noopener noreferrer" class="list-row list-row-link">
+                <div>
+                  <div class="row-title">${escapeHtml(d.name)}</div>
+                  <div class="row-sub">${escapeHtml(d.sub)}</div>
+                </div>
+                <span class="row-action">${escapeHtml(d.badge)}</span>
+              </a>
+            `).join("")}
+          </div>
+
+          <div class="section-header">Установка и ссылки</div>
+          <div class="grouped-list">
+            <div class="list-row">
+              <div>
+                <div class="row-title">Как установить IPA</div>
+                <div class="row-sub">${escapeHtml(app.installNote)}</div>
+              </div>
+            </div>
+            <a href="${escapeHtml(app.githubUrl)}" target="_blank" rel="noopener noreferrer" class="list-row list-row-link">
+              <span class="row-title">Репозиторий на GitHub</span>
+              <span class="row-action">Открыть ›</span>
+            </a>
+            ${app.extraLink ? `
+              <a href="${escapeHtml(app.extraLink.url)}" target="_blank" rel="noopener noreferrer" class="list-row list-row-link">
+                <span class="row-title">${escapeHtml(app.extraLink.label)}</span>
+                <span class="row-action">Открыть ›</span>
+              </a>
+            ` : ""}
+          </div>
+        `;
+      };
+
+      render(releasesCache[appKey] || null);
+      const release = await fetchLatestRelease(appKey);
+      if (release && location.hash === `#app=${encodeURIComponent(appKey)}`) {
+        render(release);
       }
-      box.innerHTML = html || '<div class="pkg"><div class="pkg-desc" style="margin:0">Список пуст.</div></div>';
-    };
-    xhr.send();
+    }
+
+    function checkEmptyShots() {
+      const box = document.getElementById("shotsContainer");
+      if (box && box.children.length === 0) {
+        box.outerHTML = `<div class="empty-shots">Скриншоты для этого приложения пока не добавлены в папку <code>screenshots/</code>.</div>`;
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
+
+    if (location.hash.startsWith("#app=")) {
+      const target = decodeURIComponent(location.hash.slice(5));
+      if (APPS[target]) openApp(target);
+    }
   </script>
 </body>
 </html>
