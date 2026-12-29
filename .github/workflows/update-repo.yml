@@ -1,0 +1,45 @@
+name: Build Cydia Repo
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'debs/**'
+      - '.github/workflows/update-repo.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build-apt-repo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download SysiOS6 deb from latest release
+        run: |
+          mkdir -p debs
+          curl -sL https://api.github.com/repos/Derix1009/SysiOS6/releases/latest \
+            | jq -r '.assets[]? | select(.name | endswith(".deb")) | "\(.name)\t\(.browser_download_url)"' \
+            | while IFS=$'\t' read -r name url; do
+                [ -n "$url" ] && curl -fSL -o "debs/$name" "$url"
+              done
+
+      - name: Generate APT Packages index
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y dpkg-dev bzip2
+          dpkg-scanpackages -m debs /dev/null > Packages
+          bzip2 -f -k Packages
+          gzip -f -k Packages
+
+      - name: Commit and push APT files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add debs Packages Packages.bz2 Packages.gz
+          if ! git diff --cached --quiet; then
+            git commit -m "Update Cydia/APT repo [skip ci]"
+            git push
+          fi
