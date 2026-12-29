@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Derix1009 — Приложения для iOS</title>
-  <meta name="description" content="Приложения для iOS от Derix1009: MyiOSCountry и XShare-iOS." />
+  <title>Derix1009 — Приложения и твики для iOS</title>
+  <meta name="description" content="Приложения и джейлбрейк-твики для iOS от Derix1009: MyiOSCountry, XShare-iOS и SysiOS6." />
   <style>
     :root {
       --bg: #000000;
@@ -15,6 +15,7 @@
       --text-secondary: #8e8e93;
       --accent: #0a84ff;
       --accent-hover: #2b95ff;
+      --green: #30d158;
     }
 
     [data-theme="light"] {
@@ -26,6 +27,7 @@
       --text-secondary: #6e6e73;
       --accent: #007aff;
       --accent-hover: #0066d6;
+      --green: #34c759;
     }
 
     * {
@@ -70,7 +72,7 @@
     .nav-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
     }
 
     .back-btn {
@@ -98,18 +100,43 @@
       letter-spacing: -0.015em;
     }
 
+    /* Переключатель страниц: Приложения / Твики */
+    .top-tabs {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--separator);
+      border-radius: 10px;
+      padding: 2px;
+    }
+
+    .top-tab {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .top-tab.active {
+      background: var(--separator);
+      color: var(--text);
+    }
+
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
     }
 
     .nav-link {
       color: var(--text-secondary);
       text-decoration: none;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 500;
-      transition: color 0.15s;
     }
 
     .nav-link:hover {
@@ -128,11 +155,11 @@
     }
 
     .hero {
-      padding: 44px 0 28px;
+      padding: 40px 0 24px;
     }
 
     .hero h1 {
-      font-size: clamp(1.9rem, 4vw, 2.5rem);
+      font-size: clamp(1.85rem, 4vw, 2.45rem);
       font-weight: 700;
       letter-spacing: -0.025em;
       margin-bottom: 10px;
@@ -140,8 +167,8 @@
 
     .hero p {
       color: var(--text-secondary);
-      font-size: 1.04rem;
-      max-width: 640px;
+      font-size: 1.02rem;
+      max-width: 650px;
     }
 
     .section-header {
@@ -223,6 +250,7 @@
     .app-card-actions {
       display: flex;
       gap: 10px;
+      flex-wrap: wrap;
       padding-top: 14px;
       border-top: 1px solid var(--separator);
     }
@@ -233,7 +261,7 @@
       justify-content: center;
       padding: 9px 18px;
       border-radius: 999px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
       text-decoration: none;
       border: none;
@@ -259,17 +287,87 @@
       opacity: 0.85;
     }
 
-    .app-detail-view {
-      display: none;
-      padding: 28px 0 60px;
+    /* Блок добавления репозитория в Cydia / Sileo / Zebra */
+    .repo-box {
+      background: var(--surface);
+      border: 1px solid var(--separator);
+      border-radius: 16px;
+      padding: 18px;
     }
 
-    .app-detail-view.active {
+    .repo-url-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg);
+      border: 1px solid var(--separator);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin: 12px 0 14px;
+      flex-wrap: wrap;
+    }
+
+    .repo-url-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88rem;
+      color: var(--text);
+      word-break: break-all;
+    }
+
+    .copy-btn {
+      background: var(--separator);
+      color: var(--text);
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .copy-btn.copied {
+      background: var(--green);
+      color: #000;
+    }
+
+    .pm-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pm-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--separator);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .pm-btn:hover {
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+
+    /* Виды страниц */
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
       display: block;
     }
 
-    .home-view.hidden {
-      display: none;
+    .app-detail-view {
+      padding: 28px 0 60px;
     }
 
     .app-switcher {
@@ -279,6 +377,8 @@
       border-radius: 10px;
       padding: 3px;
       margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 2px;
     }
 
     .switcher-btn {
@@ -287,7 +387,7 @@
       color: var(--text-secondary);
       padding: 6px 14px;
       border-radius: 8px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -373,6 +473,14 @@
       border: 1px solid var(--separator);
       background: var(--surface);
       cursor: zoom-in;
+    }
+
+    .shot-frame.landscape {
+      aspect-ratio: 16 / 9;
+    }
+
+    .shot-wrap.landscape {
+      flex: 0 0 320px;
     }
 
     .shot-frame img {
@@ -514,6 +622,9 @@
       .shot-wrap {
         flex: 0 0 180px;
       }
+      .nav-link {
+        display: none;
+      }
     }
   </style>
 </head>
@@ -521,8 +632,12 @@
   <header>
     <div class="container nav">
       <div class="nav-left">
-        <button type="button" class="back-btn" id="backBtn" onclick="goHome()">‹ Назад</button>
-        <a href="#" class="brand" id="brandLink" onclick="goHome(); return false;">Derix1009</a>
+        <button type="button" class="back-btn" id="backBtn" onclick="goBack()">‹ Назад</button>
+        <a href="#" class="brand" id="brandLink" onclick="showSection('apps'); return false;">Derix1009</a>
+        <div class="top-tabs" id="topTabs">
+          <button type="button" class="top-tab active" id="tabApps" onclick="showSection('apps')">Приложения</button>
+          <button type="button" class="top-tab" id="tabTweaks" onclick="showSection('tweaks')">Твики</button>
+        </div>
       </div>
       <div class="nav-right">
         <a href="https://github.com/Derix1009" target="_blank" rel="noopener noreferrer" class="nav-link">GitHub</a>
@@ -533,7 +648,8 @@
   </header>
 
   <main class="container">
-    <div class="home-view" id="homeView">
+    <!-- Страница: Приложения -->
+    <div class="view-section active" id="appsView">
       <section class="hero">
         <h1>Разработки Derix1009</h1>
         <p>Нативные iOS-приложения на Objective-C и UIKit для классических устройств (iOS 5/6+) и современных моделей iPhone и iPad.</p>
@@ -541,7 +657,7 @@
 
       <div class="section-header">Приложения</div>
       <section class="apps-grid">
-        <article class="app-card" onclick="openApp('MyiOSCountry')">
+        <article class="app-card" onclick="openItem('MyiOSCountry')">
           <div>
             <div class="app-card-top">
               <img src="myioscountry.png" alt="MyiOSCountry" class="app-icon" />
@@ -556,7 +672,7 @@
             </p>
           </div>
           <div class="app-card-actions">
-            <button type="button" class="btn btn-primary" onclick="event.stopPropagation(); openApp('MyiOSCountry')">
+            <button type="button" class="btn btn-primary" onclick="event.stopPropagation(); openItem('MyiOSCountry')">
               Открыть
             </button>
             <a href="https://github.com/Derix1009/MyiOSCountry/releases" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" onclick="event.stopPropagation()">
@@ -565,7 +681,7 @@
           </div>
         </article>
 
-        <article class="app-card" onclick="openApp('XShare-iOS')">
+        <article class="app-card" onclick="openItem('XShare-iOS')">
           <div>
             <div class="app-card-top">
               <img
@@ -585,7 +701,7 @@
             </p>
           </div>
           <div class="app-card-actions">
-            <button type="button" class="btn btn-primary" onclick="event.stopPropagation(); openApp('XShare-iOS')">
+            <button type="button" class="btn btn-primary" onclick="event.stopPropagation(); openItem('XShare-iOS')">
               Открыть
             </button>
             <a href="https://github.com/Derix1009/XShare-iOS/releases" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" onclick="event.stopPropagation()">
@@ -596,7 +712,58 @@
       </section>
     </div>
 
-    <div class="app-detail-view" id="appDetailView"></div>
+    <!-- Отдельная страница: Твики и репозиторий Cydia -->
+    <div class="view-section" id="tweaksView">
+      <section class="hero">
+        <h1>Твики для джейлбрейка</h1>
+        <p>Репозиторий твиков Derix1009 для Cydia, Sileo, Zebra и Installer. Добавьте источник на устройство или скачайте .deb пакеты вручную.</p>
+      </section>
+
+      <div class="section-header">Добавить репозиторий</div>
+      <section class="repo-box">
+        <div style="font-weight: 600; font-size: 0.98rem;">APT-репозиторий Derix1009</div>
+        <div style="color: var(--text-secondary); font-size: 0.86rem; margin-top: 2px;">
+          Нажмите на кнопку вашего менеджера пакетов или скопируйте ссылку вручную.
+        </div>
+
+        <div class="repo-url-row">
+          <span class="repo-url-text" id="repoUrlDisplay">https://derix1009.github.io/</span>
+          <button type="button" class="copy-btn" id="copyRepoBtn" onclick="copyRepoUrl()">Копировать</button>
+        </div>
+
+        <div class="pm-buttons" id="pmButtons"></div>
+      </section>
+
+      <div class="section-header">Доступные твики</div>
+      <section class="apps-grid">
+        <article class="app-card" onclick="openItem('SysiOS6')">
+          <div>
+            <div class="app-card-top">
+              <img src="sysios6.png" alt="SysiOS6" class="app-icon" onerror="this.onerror=null; this.src='myioscountry.png';" />
+              <div>
+                <div class="app-name">SysiOS6</div>
+                <div class="app-sub">Скевоморфная оболочка iOS 6 для iOS 7–13</div>
+                <span class="app-compat">iOS 7.0 – 13.7 · arm64 · v1.0.0</span>
+              </div>
+            </div>
+            <p class="app-card-desc" style="margin-top: 14px;">
+              Возвращает классические иконки, 3D-док с отражением, экран блокировки «slide to unlock», Spotlight с текстурой льна, звуки уведомлений и глянцевый UIKit.
+            </p>
+          </div>
+          <div class="app-card-actions">
+            <button type="button" class="btn btn-primary" onclick="event.stopPropagation(); openItem('SysiOS6')">
+              Открыть
+            </button>
+            <a href="https://github.com/Derix1009/SysiOS6/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" onclick="event.stopPropagation()">
+              Скачать .deb
+            </a>
+          </div>
+        </article>
+      </section>
+    </div>
+
+    <!-- Детальная страница приложения или твика -->
+    <div class="view-section app-detail-view" id="detailView"></div>
   </main>
 
   <footer class="container">
@@ -612,8 +779,16 @@
   </div>
 
   <script>
-    const APPS = {
+    // URL твоего репозитория для Cydia/Sileo (определяется автоматически на сайте, локально — fallback)
+    const DEFAULT_REPO_URL = "https://derix1009.github.io/";
+    const REPO_URL =
+      location.protocol.startsWith("http")
+        ? `${location.origin}${location.pathname.replace(/\/[^/]*$/, "/")}`
+        : DEFAULT_REPO_URL;
+
+    const ITEMS = {
       MyiOSCountry: {
+        type: "app",
         name: "MyiOSCountry",
         slug: "myioscountry",
         subtitle: "Клиент форума «Моя Интернет Страна»",
@@ -638,6 +813,7 @@
           { t: "Личные сообщения и бейдж", s: "Диалоги, переписка, бейдж непрочитанных ЛС на иконке приложения" },
           { t: "Профиль и стили", s: "Редактирование профиля в настройках, стиль iOS 6 и iOS 7+, светлая/тёмная темы" }
         ],
+        installTitle: "Как установить IPA",
         installNote:
           "С джейлбрейком: установка через Filza, 3uTools или iFunBox (требуется AppSync Unified). На iOS 14–16 можно установить через TrollStore, Sideloadly или AltStore.",
         shotLabels: ["Форум и разделы", "Темы и общение", "Лента и сообщества", "Друзья", "Профиль", "Настройки"],
@@ -652,6 +828,7 @@
       },
 
       "XShare-iOS": {
+        type: "app",
         name: "XShare-iOS",
         slug: "xshare",
         subtitle: "Обмен файлами и чат по локальной сети Wi-Fi",
@@ -675,6 +852,7 @@
           { t: "Сопряжение", s: "Автопоиск через Bonjour/mDNS, сканер QR и ввод кода вручную" },
           { t: "Настройки и стили", s: "Классический, Liquid Glass или iOS 6, акцентные цвета, фильтр форматов" }
         ],
+        installTitle: "Как установить IPA",
         installNote:
           "Для iPhone 4/4s/5/5c (iOS 5–10) скачивайте сборку Legacy (armv7), для iOS 11+ — Modern (arm64). На iOS 14+ разрешите доступ к «Локальной сети».",
         shotLabels: ["Отправка файлов", "Локальный чат", "Профиль и настройки", "Скриншот 4", "Скриншот 5", "Скриншот 6"],
@@ -692,12 +870,52 @@
             badge: "Скачать"
           }
         ]
+      },
+
+      SysiOS6: {
+        type: "tweak",
+        name: "SysiOS6",
+        slug: "sysios6",
+        subtitle: "Скевоморфный лаунчер и оформление iOS 6 для iOS 7–13",
+        icon: "sysios6.png",
+        fallbackIcon: "myioscountry.png",
+        repo: "Derix1009/SysiOS6",
+        githubUrl: "https://github.com/Derix1009/SysiOS6",
+        releasesUrl: "https://github.com/Derix1009/SysiOS6/releases/tag/v1.0.0",
+        specs: [
+          { k: "Совместимость", v: "iOS 7.0 – 13.7" },
+          { k: "Архитектура", v: "arm64 (A7 и новее)" },
+          { k: "Джейлбрейк", v: "Checkra1n, Unc0ver, Chimera, Odyssey" },
+          { k: "Формат", v: "DEB-пакет (Cydia / Sileo / Filza)" }
+        ],
+        description:
+          "Полномасштабная скевоморфная оболочка и системный твик, возвращающий легендарный дизайн, тактильность и звуки iOS 6 на устройства с iOS 7.0–13.7. Оптимизирован под процессоры Apple A7 и новее с кэшированием теней и быстрым асинхронным запуском приложений.",
+        features: [
+          { t: "Экран блокировки", s: "Хромированный «Slide to Unlock», глянцевые панели, классические часы, кнопка камеры и звук unlock.caf" },
+          { t: "Рабочий стол и 3D-док", s: "Стеклянный 3D-док с зеркальным отражением, 3D-бейджи, радиус скругления и классические иконки" },
+          { t: "Классический Spotlight", s: "Свайп вправо с первой страницы открывает поиск с текстурой тёмного льна (linen)" },
+          { t: "Глянцевый UIKit", s: "Стально-синий UINavigationBar, тёмный UITabBar, полосатый фон Настроек и классические переключатели" },
+          { t: "Меню в «Настройках»", s: "Быстрое включение/выключение твика, выбор обоев и кнопка Respring без удаления пакета" }
+        ],
+        installTitle: "Как установить твик",
+        installNote:
+          "Через Cydia/Sileo/Zebra: добавьте репозиторий на вкладке «Твики» и установите SysiOS6. Либо скачайте .deb файл ниже и установите его через Filza / dpkg -i.",
+        shotLabels: ["Рабочий стол iOS 6", "Экран блокировки", "Spotlight и Настройки", "Скриншот 4", "Скриншот 5", "Скриншот 6"],
+        fallbackDownloads: [
+          {
+            name: "SysiOS6 v1.0.0 (.deb)",
+            sub: "Скачать пакет со страницы релиза GitHub",
+            url: "https://github.com/Derix1009/SysiOS6/releases/tag/v1.0.0",
+            badge: "Скачать .deb"
+          }
+        ]
       }
     };
 
     const releasesCache = {};
     const githubFilesCache = {};
     let renderToken = 0;
+    let lastSection = "apps";
 
     function escapeHtml(str) {
       if (!str) return "";
@@ -709,6 +927,7 @@
         .replace(/'/g, "&#039;");
     }
 
+    // Тема
     const themeBtn = document.getElementById("themeBtn");
     function applyTheme(t) {
       document.documentElement.setAttribute("data-theme", t);
@@ -723,13 +942,60 @@
 
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    async function fetchLatestRelease(appKey) {
-      if (releasesCache[appKey]) return releasesCache[appKey];
+    // Инициализация блока Cydia / Sileo / Zebra / Installer
+    function initRepoLinks() {
+      const encoded = encodeURIComponent(REPO_URL);
+      document.getElementById("repoUrlDisplay").textContent = REPO_URL;
+      document.getElementById("pmButtons").innerHTML = `
+        <a class="pm-btn" href="cydia://url/https://cydia.saurik.com/api/share#?source=${encoded}">+ Cydia</a>
+        <a class="pm-btn" href="sileo://source/${REPO_URL}">+ Sileo</a>
+        <a class="pm-btn" href="zbra://sources/add/${REPO_URL}">+ Zebra</a>
+        <a class="pm-btn" href="installer://add/${REPO_URL}">+ Installer</a>
+      `;
+    }
+    initRepoLinks();
+
+    function copyRepoUrl() {
+      const btn = document.getElementById("copyRepoBtn");
+      navigator.clipboard.writeText(REPO_URL).then(() => {
+        btn.textContent = "Скопировано";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = "Копировать";
+          btn.classList.remove("copied");
+        }, 2000);
+      });
+    }
+
+    function showSection(section) {
+      renderToken++;
+      lastSection = section;
+
+      document.getElementById("appsView").classList.toggle("active", section === "apps");
+      document.getElementById("tweaksView").classList.toggle("active", section === "tweaks");
+      document.getElementById("detailView").classList.remove("active");
+
+      document.getElementById("tabApps").classList.toggle("active", section === "apps");
+      document.getElementById("tabTweaks").classList.toggle("active", section === "tweaks");
+      document.getElementById("topTabs").style.display = "inline-flex";
+      document.getElementById("backBtn").classList.remove("visible");
+      document.getElementById("brandLink").style.display = "inline";
+
+      history.replaceState(null, "", section === "tweaks" ? "#tweaks" : location.pathname + location.search);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goBack() {
+      showSection(lastSection);
+    }
+
+    async function fetchLatestRelease(key) {
+      if (releasesCache[key]) return releasesCache[key];
       try {
-        const res = await fetch(`https://api.github.com/repos/${APPS[appKey].repo}/releases/latest`);
+        const res = await fetch(`https://api.github.com/repos/${ITEMS[key].repo}/releases/latest`);
         if (!res.ok) return null;
         const data = await res.json();
-        releasesCache[appKey] = data;
+        releasesCache[key] = data;
         return data;
       } catch (_) {
         return null;
@@ -739,18 +1005,17 @@
     function checkImageExists(url) {
       return new Promise((resolve) => {
         const img = new Image();
-        img.onload = () => resolve(url);
+        img.onload = () => resolve({ url, landscape: img.naturalWidth > img.naturalHeight });
         img.onerror = () => resolve(null);
         img.src = url;
       });
     }
 
-    // Поиск скриншотов через GitHub API (если сайт на GitHub Pages или скриншоты лежат в папке screenshots самого репо)
-    async function findScreenshotsViaGitHub(appKey) {
-      if (githubFilesCache[appKey]) return githubFilesCache[appKey];
-      const app = APPS[appKey];
+    async function findScreenshotsViaGitHub(key) {
+      if (githubFilesCache[key]) return githubFilesCache[key];
+      const item = ITEMS[key];
       const found = [];
-      const reposToCheck = [app.repo];
+      const reposToCheck = [item.repo];
 
       if (location.hostname.endsWith(".github.io")) {
         const owner = location.hostname.replace(".github.io", "");
@@ -762,7 +1027,7 @@
       const imgExt = /\.(png|jpe?g|webp|gif)$/i;
 
       for (const repo of reposToCheck) {
-        for (const folder of ["screenshots", `screenshots/${app.slug}`]) {
+        for (const folder of ["screenshots", `screenshots/${item.slug}`]) {
           try {
             const res = await fetch(`https://api.github.com/repos/${repo}/contents/${folder}`);
             if (!res.ok) continue;
@@ -772,15 +1037,15 @@
             files.forEach((f) => {
               if (f.type !== "file" || !imgExt.test(f.name)) return;
               const lower = f.name.toLowerCase();
-              const isSiteRepo = repo !== app.repo;
-              const matchesApp =
+              const isSiteRepo = repo !== item.repo;
+              const matches =
                 !isSiteRepo ||
-                folder.includes(app.slug) ||
-                lower.includes(app.slug) ||
-                (appKey === "MyiOSCountry" && lower.includes("mic"));
+                folder.includes(item.slug) ||
+                lower.includes(item.slug) ||
+                (key === "MyiOSCountry" && lower.includes("mic"));
 
-              if (matchesApp && f.download_url) {
-                found.push(f.download_url);
+              if (matches && f.download_url) {
+                found.push({ url: f.download_url, landscape: false });
               }
             });
           } catch (_) {}
@@ -788,19 +1053,21 @@
         if (found.length > 0) break;
       }
 
-      githubFilesCache[appKey] = found;
+      githubFilesCache[key] = found;
       return found;
     }
 
-    // Локальный поиск по всем популярным расширениям и путям
-    async function findLocalScreenshots(appKey) {
-      const app = APPS[appKey];
-      const slug = app.slug;
+    async function findLocalScreenshots(key) {
+      const item = ITEMS[key];
+      const slug = item.slug;
       const exts = ["png", "PNG", "jpg", "JPG", "jpeg", "JPEG", "webp"];
-      const prefixes =
-        appKey === "MyiOSCountry"
-          ? [`screenshots/${slug}-`, `screenshots/${slug}_`, `screenshots/MyiOSCountry-`, `${slug}-`, `${slug}_`]
-          : [`screenshots/${slug}-`, `screenshots/${slug}_`, `screenshots/XShare-`, `${slug}-`, `${slug}_`];
+      const prefixes = [
+        `screenshots/${slug}-`,
+        `screenshots/${slug}_`,
+        `screenshots/${item.name}-`,
+        `${slug}-`,
+        `${slug}_`
+      ];
 
       const results = [];
       const slots = [1, 2, 3, 4, 5, 6];
@@ -809,10 +1076,9 @@
         slots.map(async (num, idx) => {
           for (const prefix of prefixes) {
             for (const ext of exts) {
-              const url = `${prefix}${num}.${ext}`;
-              const ok = await checkImageExists(url);
-              if (ok) {
-                results[idx] = ok;
+              const res = await checkImageExists(`${prefix}${num}.${ext}`);
+              if (res) {
+                results[idx] = res;
                 return;
               }
             }
@@ -823,39 +1089,40 @@
       return results.filter(Boolean);
     }
 
-    async function loadScreenshotsInto(appKey, containerId, token) {
+    async function loadScreenshotsInto(key, containerId, token) {
       const container = document.getElementById(containerId);
       if (!container) return;
 
-      let urls = await findLocalScreenshots(appKey);
+      let shots = await findLocalScreenshots(key);
       if (token !== renderToken) return;
 
-      if (urls.length === 0) {
-        urls = await findScreenshotsViaGitHub(appKey);
+      if (shots.length === 0) {
+        shots = await findScreenshotsViaGitHub(key);
         if (token !== renderToken) return;
       }
 
       const target = document.getElementById(containerId);
       if (!target || token !== renderToken) return;
 
-      if (urls.length === 0) {
-        const slug = APPS[appKey].slug;
+      if (shots.length === 0) {
+        const slug = ITEMS[key].slug;
         target.innerHTML = `
           <div class="empty-shots">
-            Скриншоты не найдены. Положите файлы (<code>.png</code> или <code>.jpg</code>) в папку <code>screenshots/</code> с именами <code>${escapeHtml(slug)}-1.png</code>, <code>${escapeHtml(slug)}-2.png</code> и т.д. (или в папку <code>screenshots/</code> репозитория <code>${escapeHtml(APPS[appKey].repo)}</code>).
+            Скриншоты пока не добавлены. Положите файлы в папку <code>screenshots/</code> с именами <code>${escapeHtml(slug)}-1.png</code>, <code>${escapeHtml(slug)}-2.png</code> и т.д. (поддерживаются <code>.png</code> и <code>.jpg</code>).
           </div>
         `;
         return;
       }
 
-      const labels = APPS[appKey].shotLabels || [];
-      target.innerHTML = urls
-        .map((src, i) => {
+      const labels = ITEMS[key].shotLabels || [];
+      target.innerHTML = shots
+        .map((s, i) => {
           const label = labels[i] || `Скриншот ${i + 1}`;
+          const cls = s.landscape ? "landscape" : "";
           return `
-            <div class="shot-wrap">
-              <div class="shot-frame" onclick="openLightbox('${escapeHtml(src)}')">
-                <img src="${escapeHtml(src)}" alt="${escapeHtml(label)}" />
+            <div class="shot-wrap ${cls}">
+              <div class="shot-frame ${cls}" onclick="openLightbox('${escapeHtml(s.url)}')">
+                <img src="${escapeHtml(s.url)}" alt="${escapeHtml(label)}" />
               </div>
               <span class="shot-label">${escapeHtml(label)}</span>
             </div>
@@ -874,40 +1141,36 @@
       document.getElementById("lightbox").classList.remove("open");
     }
 
-    function goHome() {
-      renderToken++;
-      document.getElementById("homeView").classList.remove("hidden");
-      document.getElementById("appDetailView").classList.remove("active");
-      document.getElementById("backBtn").classList.remove("visible");
-      document.getElementById("brandLink").style.display = "inline";
-      if (location.hash.startsWith("#app=")) {
-        history.replaceState(null, "", location.pathname + location.search);
-      }
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+    async function openItem(key) {
+      const item = ITEMS[key];
+      if (!item) return;
 
-    async function openApp(appKey) {
-      const app = APPS[appKey];
-      if (!app) return;
-
+      lastSection = item.type === "tweak" ? "tweaks" : "apps";
       const myToken = ++renderToken;
-      document.getElementById("homeView").classList.add("hidden");
-      const view = document.getElementById("appDetailView");
+
+      document.getElementById("appsView").classList.remove("active");
+      document.getElementById("tweaksView").classList.remove("active");
+      const view = document.getElementById("detailView");
       view.classList.add("active");
+
+      document.getElementById("topTabs").style.display = "none";
       document.getElementById("backBtn").classList.add("visible");
       document.getElementById("brandLink").style.display = "none";
-      history.replaceState(null, "", `#app=${encodeURIComponent(appKey)}`);
+
+      const hashPrefix = item.type === "tweak" ? "#tweak=" : "#app=";
+      history.replaceState(null, "", `${hashPrefix}${encodeURIComponent(key)}`);
       window.scrollTo({ top: 0, behavior: "instant" });
 
-      const iconError = app.fallbackIcon
-        ? `onerror="this.onerror=null; this.src='${escapeHtml(app.fallbackIcon)}';"`
+      const iconError = item.fallbackIcon
+        ? `onerror="this.onerror=null; this.src='${escapeHtml(item.fallbackIcon)}';"`
         : "";
 
       const render = (release) => {
         if (myToken !== renderToken) return;
-        let downloads = app.fallbackDownloads;
+        let downloads = item.fallbackDownloads;
         let versionLabel = "Релизы на GitHub";
-        let primaryUrl = app.releasesUrl;
+        let primaryUrl = item.releasesUrl;
+        const extBadge = item.type === "tweak" ? "Скачать" : "Скачать";
 
         if (release) {
           versionLabel = release.tag_name ? `Версия ${release.tag_name}` : "Последний релиз";
@@ -921,32 +1184,59 @@
                 name: asset.name,
                 sub: `${sizeText} · Скачиваний: ${asset.download_count || 0}`,
                 url: asset.browser_download_url,
-                badge: "Скачать"
+                badge: extBadge
               };
             });
-            primaryUrl = release.assets[0].browser_download_url;
+            // Для твика ставим .deb первым в списке/главной кнопке
+            const preferred = item.type === "tweak"
+              ? release.assets.find((a) => a.name.endsWith(".deb")) || release.assets[0]
+              : release.assets[0];
+            primaryUrl = preferred.browser_download_url;
           } else if (release.html_url) {
             primaryUrl = release.html_url;
           }
         }
 
-        // Сохраняем уже найденные скриншоты при обновлении блока версий
         const prevShots = document.getElementById("shotsContainer");
         const existingShotsHtml =
           prevShots && prevShots.querySelector(".shot-wrap") ? prevShots.innerHTML : null;
 
-        view.innerHTML = `
-          <div class="app-switcher">
-            <button type="button" class="switcher-btn ${appKey === "MyiOSCountry" ? "active" : ""}" onclick="openApp('MyiOSCountry')">MyiOSCountry</button>
-            <button type="button" class="switcher-btn ${appKey === "XShare-iOS" ? "active" : ""}" onclick="openApp('XShare-iOS')">XShare-iOS</button>
+        const encodedRepo = encodeURIComponent(REPO_URL);
+        const cydiaBlock =
+          item.type === "tweak"
+            ? `
+          <div class="section-header">Установить через Cydia / Sileo</div>
+          <div class="repo-box">
+            <div style="font-size: 0.9rem; color: var(--text-secondary);">
+              Добавьте репозиторий <code>${escapeHtml(REPO_URL)}</code> в ваш менеджер пакетов:
+            </div>
+            <div class="pm-buttons" style="margin-top: 12px;">
+              <a class="pm-btn" href="cydia://url/https://cydia.saurik.com/api/share#?source=${encodedRepo}">+ Cydia</a>
+              <a class="pm-btn" href="sileo://source/${escapeHtml(REPO_URL)}">+ Sileo</a>
+              <a class="pm-btn" href="zbra://sources/add/${escapeHtml(REPO_URL)}">+ Zebra</a>
+              <a class="pm-btn" href="installer://add/${escapeHtml(REPO_URL)}">+ Installer</a>
+            </div>
           </div>
+        `
+            : "";
+
+        const switcherHtml =
+          item.type === "tweak"
+            ? `<button type="button" class="switcher-btn active" onclick="openItem('SysiOS6')">SysiOS6</button>`
+            : `
+              <button type="button" class="switcher-btn ${key === "MyiOSCountry" ? "active" : ""}" onclick="openItem('MyiOSCountry')">MyiOSCountry</button>
+              <button type="button" class="switcher-btn ${key === "XShare-iOS" ? "active" : ""}" onclick="openItem('XShare-iOS')">XShare-iOS</button>
+            `;
+
+        view.innerHTML = `
+          <div class="app-switcher">${switcherHtml}</div>
 
           <div class="detail-header">
             <div class="detail-identity">
-              <img src="${escapeHtml(app.icon)}" alt="${escapeHtml(app.name)}" class="detail-icon" ${iconError} />
+              <img src="${escapeHtml(item.icon)}" alt="${escapeHtml(item.name)}" class="detail-icon" ${iconError} />
               <div>
-                <h1 class="detail-title">${escapeHtml(app.name)}</h1>
-                <div class="detail-subtitle">${escapeHtml(app.subtitle)}</div>
+                <h1 class="detail-title">${escapeHtml(item.name)}</h1>
+                <div class="detail-subtitle">${escapeHtml(item.subtitle)}</div>
                 <div class="detail-version">${escapeHtml(versionLabel)}</div>
               </div>
             </div>
@@ -960,12 +1250,14 @@
             ${existingShotsHtml || `<div class="empty-shots">Поиск скриншотов...</div>`}
           </div>
 
+          ${cydiaBlock}
+
           <div class="section-header">Описание</div>
-          <div class="desc-box">${escapeHtml(app.description)}</div>
+          <div class="desc-box">${escapeHtml(item.description)}</div>
 
           <div class="section-header">Возможности</div>
           <div class="grouped-list">
-            ${app.features.map((f) => `
+            ${item.features.map((f) => `
               <div class="list-row">
                 <div>
                   <div class="row-title">${escapeHtml(f.t)}</div>
@@ -977,7 +1269,7 @@
 
           <div class="section-header">Информация</div>
           <div class="grouped-list">
-            ${app.specs.map((sp) => `
+            ${item.specs.map((sp) => `
               <div class="list-row">
                 <span class="row-title">${escapeHtml(sp.k)}</span>
                 <span class="row-value">${escapeHtml(sp.v)}</span>
@@ -1002,17 +1294,17 @@
           <div class="grouped-list">
             <div class="list-row">
               <div>
-                <div class="row-title">Как установить IPA</div>
-                <div class="row-sub">${escapeHtml(app.installNote)}</div>
+                <div class="row-title">${escapeHtml(item.installTitle)}</div>
+                <div class="row-sub">${escapeHtml(item.installNote)}</div>
               </div>
             </div>
-            <a href="${escapeHtml(app.githubUrl)}" target="_blank" rel="noopener noreferrer" class="list-row list-row-link">
+            <a href="${escapeHtml(item.githubUrl)}" target="_blank" rel="noopener noreferrer" class="list-row list-row-link">
               <span class="row-title">Репозиторий на GitHub</span>
               <span class="row-action">Открыть ›</span>
             </a>
-            ${app.extraLink ? `
-              <a href="${escapeHtml(app.extraLink.url)}" target="_blank" rel="noopener noreferrer" class="list-row list-row-link">
-                <span class="row-title">${escapeHtml(app.extraLink.label)}</span>
+            ${item.extraLink ? `
+              <a href="${escapeHtml(item.extraLink.url)}" target="_blank" rel="noopener noreferrer" class="list-row list-row-link">
+                <span class="row-title">${escapeHtml(item.extraLink.label)}</span>
                 <span class="row-action">Открыть ›</span>
               </a>
             ` : ""}
@@ -1020,10 +1312,10 @@
         `;
       };
 
-      render(releasesCache[appKey] || null);
-      loadScreenshotsInto(appKey, "shotsContainer", myToken);
+      render(releasesCache[key] || null);
+      loadScreenshotsInto(key, "shotsContainer", myToken);
 
-      const release = await fetchLatestRelease(appKey);
+      const release = await fetchLatestRelease(key);
       if (release && myToken === renderToken) {
         render(release);
       }
@@ -1033,13 +1325,15 @@
       if (e.key === "Escape") closeLightbox();
     });
 
-    if (location.hash.startsWith("#app=")) {
+    // Навигация по хэшу при открытии страницы
+    if (location.hash === "#tweaks") {
+      showSection("tweaks");
+    } else if (location.hash.startsWith("#app=")) {
       const target = decodeURIComponent(location.hash.slice(5));
-      if (APPS[target]) openApp(target);
-    }
-  </script>
-</body>
-</html>
+      if (ITEMS[target]) openItem(target);
+    } else if (location.hash.startsWith("#tweak=")) {
+      const target = decodeURIComponent(location.hash.slice(7));
+      if (ITEMS[target]) openItem(target);
     }
   </script>
 </body>
