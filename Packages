@@ -1,0 +1,16 @@
+Package: com.derix.sysios6
+Version: 1.0.0
+Architecture: iphoneos-arm
+Maintainer: Derix
+Installed-Size: 76264
+Depends: mobilesubstrate (>= 0.9.5000), preferenceloader, firmware (>= 7.0), firmware (<< 14.0)
+Filename: debs/com.derix.sysios6_1.0.0_iphoneos-arm.deb
+Size: 40293644
+MD5sum: 5963135bf132c2f342fc63b75ec5b78c
+SHA1: 2268812d6e4933a3ead51c6494ce00dcaf1f4d46
+SHA256: 1c03ddb73eb0d131e40b1c86b54dd01baa214068001af79169b288919e709de9
+Section: Tweaks
+Description: Skeuomorphic iOS 6 launcher and system UI overhaul for iOS 7-13
+Author: Derix
+Name: SysiOS6
+
