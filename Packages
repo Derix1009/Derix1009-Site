@@ -1,3 +1,19 @@
+Package: com.derix.myioscountry
+Version: 1.1.0
+Architecture: iphoneos-arm
+Maintainer: Derix1009
+Installed-Size: 1384
+Depends: firmware (>= 6.0)
+Filename: debs/com.derix.myioscountry_1.1.0_iphoneos-arm.deb
+Size: 733220
+MD5sum: a95aac225b8e78f578fba15afd75463a
+SHA1: 36f8e5c74a041a528f2fb816a5f1de2d9f161b46
+SHA256: f8fbda437841ab25cd096aed037fd34028de1891eb7d923e079bcfec27ffc505
+Section: Networking
+Description: Лёгкий нативный клиент форума Моя Интернет Страна (myintcountry.ru) для iOS 6–16+.
+Author: Derix1009
+Name: MyiOSCountry
+
 Package: com.derix.sysios6
 Version: 1.1.0
 Architecture: iphoneos-arm
