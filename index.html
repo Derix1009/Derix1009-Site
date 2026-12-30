@@ -100,7 +100,6 @@
       letter-spacing: -0.015em;
     }
 
-    /* Переключатель страниц: Приложения / Твики */
     .top-tabs {
       display: inline-flex;
       background: var(--surface);
@@ -287,7 +286,6 @@
       opacity: 0.85;
     }
 
-    /* Блок добавления репозитория в Cydia / Sileo / Zebra */
     .repo-box {
       background: var(--surface);
       border: 1px solid var(--separator);
@@ -357,7 +355,6 @@
       background: var(--surface-hover);
     }
 
-    /* Виды страниц */
     .view-section {
       display: none;
     }
@@ -675,7 +672,7 @@
             <button type="button" class="btn btn-primary" onclick="event.stopPropagation(); openItem('MyiOSCountry')">
               Открыть
             </button>
-            <a href="https://github.com/Derix1009/MyiOSCountry/releases" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" onclick="event.stopPropagation()">
+            <a href="https://github.com/Derix1009/MyiOSCountry/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" onclick="event.stopPropagation()">
               Скачать
             </a>
           </div>
@@ -704,7 +701,7 @@
             <button type="button" class="btn btn-primary" onclick="event.stopPropagation(); openItem('XShare-iOS')">
               Открыть
             </button>
-            <a href="https://github.com/Derix1009/XShare-iOS/releases" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" onclick="event.stopPropagation()">
+            <a href="https://github.com/Derix1009/XShare-iOS/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" onclick="event.stopPropagation()">
               Скачать
             </a>
           </div>
@@ -727,7 +724,7 @@
         </div>
 
         <div class="repo-url-row">
-          <span class="repo-url-text" id="repoUrlDisplay">https://derix1009.github.io/</span>
+          <span class="repo-url-text" id="repoUrlDisplay">https://derix1009.github.io/Derix1009-Site/</span>
           <button type="button" class="copy-btn" id="copyRepoBtn" onclick="copyRepoUrl()">Копировать</button>
         </div>
 
@@ -739,22 +736,22 @@
         <article class="app-card" onclick="openItem('SysiOS6')">
           <div>
             <div class="app-card-top">
-              <img src="sysios6.png" alt="SysiOS6" class="app-icon" onerror="this.onerror=null; this.src='myioscountry.png';" />
+              <img id="sysios6CardIcon" src="" alt="SysiOS6" class="app-icon" style="background: #f5b800;" />
               <div>
                 <div class="app-name">SysiOS6</div>
                 <div class="app-sub">Скевоморфная оболочка iOS 6 для iOS 7–13</div>
-                <span class="app-compat">iOS 7.0 – 13.7 · arm64 · v1.0.0</span>
+                <span class="app-compat">iOS 7.0 – 13.7 · arm64 · v1.1.0</span>
               </div>
             </div>
             <p class="app-card-desc" style="margin-top: 14px;">
-              Возвращает классические иконки, 3D-док с отражением, экран блокировки «slide to unlock», Spotlight с текстурой льна, звуки уведомлений и глянцевый UIKit.
+              Настоящие папки со льном, плавный Drag &amp; Drop, шторка уведомлений с быстрыми настройками и погодой, экран блокировки, серая клавиатура, звуки iOS 6 и 3D-док.
             </p>
           </div>
           <div class="app-card-actions">
             <button type="button" class="btn btn-primary" onclick="event.stopPropagation(); openItem('SysiOS6')">
               Открыть
             </button>
-            <a href="https://github.com/Derix1009/SysiOS6/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" onclick="event.stopPropagation()">
+            <a href="https://github.com/Derix1009/SysiOS6/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" onclick="event.stopPropagation()">
               Скачать .deb
             </a>
           </div>
@@ -779,12 +776,54 @@
   </div>
 
   <script>
-    // URL твоего репозитория для Cydia/Sileo (определяется автоматически на сайте, локально — fallback)
-    const DEFAULT_REPO_URL = "https://derix1009.github.io/";
+    const DEFAULT_REPO_URL = "https://derix1009.github.io/Derix1009-Site/";
     const REPO_URL =
       location.protocol.startsWith("http")
         ? `${location.origin}${location.pathname.replace(/\/[^/]*$/, "/")}`
         : DEFAULT_REPO_URL;
+
+    // SVG-иконка дрели из Cydia (жёлтый бейдж для твиков)
+    const CYDIA_DRILL_SVG = `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffd538"/>
+            <stop offset="100%" stop-color="#e39200"/>
+          </linearGradient>
+          <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#e5e7eb"/>
+            <stop offset="50%" stop-color="#6b7280"/>
+            <stop offset="100%" stop-color="#374151"/>
+          </linearGradient>
+          <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3a3f47"/>
+            <stop offset="100%" stop-color="#181a1f"/>
+          </linearGradient>
+        </defs>
+        <rect width="120" height="120" fill="url(#bg)"/>
+        <path d="M0 0 H120 V46 Q60 62 0 46 Z" fill="#ffffff" opacity="0.18"/>
+        <g transform="rotate(-10 60 60)">
+          <rect x="17" y="80" width="32" height="15" rx="4" fill="#181a1f"/>
+          <rect x="19" y="82" width="28" height="3" rx="1.5" fill="#32363e"/>
+          <path d="M31 50 H48 L41 81 H24 Z" fill="#252830"/>
+          <path d="M33 53 H44 L39 78 H28 Z" fill="#14161a" opacity="0.5"/>
+          <path d="M47 51 H55 C55 57 52 61 46 61 Z" fill="#ef4444"/>
+          <rect x="19" y="29" width="50" height="23" rx="8" fill="url(#body)"/>
+          <rect x="24" y="32" width="38" height="4" rx="2" fill="#ffffff" opacity="0.14"/>
+          <rect x="26" y="38" width="3" height="9" rx="1.5" fill="#111317"/>
+          <rect x="31" y="38" width="3" height="9" rx="1.5" fill="#111317"/>
+          <rect x="36" y="38" width="3" height="9" rx="1.5" fill="#111317"/>
+          <rect x="68" y="32" width="14" height="17" rx="2" fill="url(#metal)"/>
+          <line x1="73" y1="32" x2="73" y2="49" stroke="#1f2937" stroke-width="1.5"/>
+          <rect x="82" y="35" width="6" height="11" rx="1.5" fill="#4b5563"/>
+          <path d="M88 38.5 H103 L108 40.5 L103 42.5 H88 Z" fill="url(#metal)"/>
+          <line x1="91" y1="38.5" x2="94" y2="42.5" stroke="#1f2937" stroke-width="1.3"/>
+          <line x1="96" y1="38.5" x2="99" y2="42.5" stroke="#1f2937" stroke-width="1.3"/>
+        </g>
+      </svg>
+    `.trim();
+    const CYDIA_DRILL_ICON = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(CYDIA_DRILL_SVG);
+    document.getElementById("sysios6CardIcon").src = CYDIA_DRILL_ICON;
 
     const ITEMS = {
       MyiOSCountry: {
@@ -796,7 +835,7 @@
         fallbackIcon: "",
         repo: "Derix1009/MyiOSCountry",
         githubUrl: "https://github.com/Derix1009/MyiOSCountry",
-        releasesUrl: "https://github.com/Derix1009/MyiOSCountry/releases",
+        releasesUrl: "https://github.com/Derix1009/MyiOSCountry/releases/latest",
         extraLink: { label: "Открыть форум myintcountry.ru", url: "http://myintcountry.ru" },
         specs: [
           { k: "Совместимость", v: "iOS 6.0 – 16+" },
@@ -836,7 +875,7 @@
         fallbackIcon: "https://raw.githubusercontent.com/Derix1009/XShare-iOS/main/xshare_logo.png",
         repo: "Derix1009/XShare-iOS",
         githubUrl: "https://github.com/Derix1009/XShare-iOS",
-        releasesUrl: "https://github.com/Derix1009/XShare-iOS/releases",
+        releasesUrl: "https://github.com/Derix1009/XShare-iOS/releases/latest",
         extraLink: { label: "Сайт XShare", url: "https://xshareru.web.app/" },
         specs: [
           { k: "Совместимость", v: "iOS 5.0 – 27.x" },
@@ -877,35 +916,36 @@
         name: "SysiOS6",
         slug: "sysios6",
         subtitle: "Скевоморфный лаунчер и оформление iOS 6 для iOS 7–13",
-        icon: "sysios6.png",
-        fallbackIcon: "myioscountry.png",
+        icon: CYDIA_DRILL_ICON,
+        fallbackIcon: "",
         repo: "Derix1009/SysiOS6",
         githubUrl: "https://github.com/Derix1009/SysiOS6",
-        releasesUrl: "https://github.com/Derix1009/SysiOS6/releases/tag/v1.0.0",
+        releasesUrl: "https://github.com/Derix1009/SysiOS6/releases/latest",
         specs: [
           { k: "Совместимость", v: "iOS 7.0 – 13.7" },
           { k: "Архитектура", v: "arm64 (A7 и новее)" },
           { k: "Джейлбрейк", v: "Checkra1n, Unc0ver, Chimera, Odyssey" },
-          { k: "Формат", v: "DEB-пакет (Cydia / Sileo / Filza)" }
+          { k: "Формат", v: "DEB-пакет (Cydia / Sileo / Zebra)" }
         ],
         description:
-          "Полномасштабная скевоморфная оболочка и системный твик, возвращающий легендарный дизайн, тактильность и звуки iOS 6 на устройства с iOS 7.0–13.7. Оптимизирован под процессоры Apple A7 и новее с кэшированием теней и быстрым асинхронным запуском приложений.",
+          "Полноценная интеграция классического дизайна, анимаций и звуков iOS 6 на устройства с iOS 7.0–13.7. В версии 1.1.0 добавлены настоящие папки с разъездом экрана и текстурой льна, шторка уведомлений, улучшенный Drag & Drop, классическая серая клавиатура, системные звуки и автореспринг.",
         features: [
-          { t: "Экран блокировки", s: "Хромированный «Slide to Unlock», глянцевые панели, классические часы, кнопка камеры и звук unlock.caf" },
-          { t: "Рабочий стол и 3D-док", s: "Стеклянный 3D-док с зеркальным отражением, 3D-бейджи, радиус скругления и классические иконки" },
-          { t: "Классический Spotlight", s: "Свайп вправо с первой страницы открывает поиск с текстурой тёмного льна (linen)" },
-          { t: "Глянцевый UIKit", s: "Стально-синий UINavigationBar, тёмный UITabBar, полосатый фон Настроек и классические переключатели" },
-          { t: "Меню в «Настройках»", s: "Быстрое включение/выключение твика, выбор обоев и кнопка Respring без удаления пакета" }
+          { t: "Настоящие папки", s: "Разъезд экрана пополам с текстурой тёмного льна, перетаскивание иконок и переименование в один тап" },
+          { t: "Улучшенный Drag & Drop", s: "Плавное перемещение, перелистывание страниц у края, создание папок наведением и скрытие приложений" },
+          { t: "Шторка уведомлений", s: "Вытягивается сверху: быстрые переключатели (Wi-Fi, яркость, Пункт управления, респринг), погода и уведомления" },
+          { t: "Экран блокировки", s: "Плавный разъезд панелей, хромированный слайдер, рабочая кнопка камеры, статус-бар с замочком и звук разблокировки" },
+          { t: "Клавиатура и звуки", s: "Классическая серая клавиатура без багов, громкие системные звуки с авто-бэкапом и восстановлением" },
+          { t: "Настройки и автореспринг", s: "Меню SysiOS6 в «Настройках» (вкл/выкл + Respring) и автоматический респринг после установки через Filza" }
         ],
         installTitle: "Как установить твик",
         installNote:
-          "Через Cydia/Sileo/Zebra: добавьте репозиторий на вкладке «Твики» и установите SysiOS6. Либо скачайте .deb файл ниже и установите его через Filza / dpkg -i.",
-        shotLabels: ["Рабочий стол iOS 6", "Экран блокировки", "Spotlight и Настройки", "Скриншот 4", "Скриншот 5", "Скриншот 6"],
+          "Через Zebra / Cydia / Sileo: добавьте репозиторий на вкладке «Твики» и установите SysiOS6. Либо скачайте com.derix.sysios6_1.1.0_iphoneos-arm.deb ниже и установите через Filza (респринг запустится сам).",
+        shotLabels: ["Рабочий стол и папки", "Шторка уведомлений", "Экран блокировки", "Клавиатура и UIKit", "Настройки SysiOS6", "Скриншот 6"],
         fallbackDownloads: [
           {
-            name: "SysiOS6 v1.0.0 (.deb)",
-            sub: "Скачать пакет со страницы релиза GitHub",
-            url: "https://github.com/Derix1009/SysiOS6/releases/tag/v1.0.0",
+            name: "com.derix.sysios6_1.1.0_iphoneos-arm.deb",
+            sub: "Скачать пакет со страницы последнего релиза",
+            url: "https://github.com/Derix1009/SysiOS6/releases/latest",
             badge: "Скачать .deb"
           }
         ]
@@ -927,7 +967,6 @@
         .replace(/'/g, "&#039;");
     }
 
-    // Тема
     const themeBtn = document.getElementById("themeBtn");
     function applyTheme(t) {
       document.documentElement.setAttribute("data-theme", t);
@@ -942,7 +981,6 @@
 
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    // Инициализация блока Cydia / Sileo / Zebra / Installer
     function initRepoLinks() {
       const encoded = encodeURIComponent(REPO_URL);
       document.getElementById("repoUrlDisplay").textContent = REPO_URL;
@@ -1170,7 +1208,6 @@
         let downloads = item.fallbackDownloads;
         let versionLabel = "Релизы на GitHub";
         let primaryUrl = item.releasesUrl;
-        const extBadge = item.type === "tweak" ? "Скачать" : "Скачать";
 
         if (release) {
           versionLabel = release.tag_name ? `Версия ${release.tag_name}` : "Последний релиз";
@@ -1184,10 +1221,9 @@
                 name: asset.name,
                 sub: `${sizeText} · Скачиваний: ${asset.download_count || 0}`,
                 url: asset.browser_download_url,
-                badge: extBadge
+                badge: "Скачать"
               };
             });
-            // Для твика ставим .deb первым в списке/главной кнопке
             const preferred = item.type === "tweak"
               ? release.assets.find((a) => a.name.endsWith(".deb")) || release.assets[0]
               : release.assets[0];
@@ -1325,7 +1361,6 @@
       if (e.key === "Escape") closeLightbox();
     });
 
-    // Навигация по хэшу при открытии страницы
     if (location.hash === "#tweaks") {
       showSection("tweaks");
     } else if (location.hash.startsWith("#app=")) {
