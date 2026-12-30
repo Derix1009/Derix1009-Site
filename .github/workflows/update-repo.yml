@@ -17,14 +17,24 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Download SysiOS6 deb from latest release
+      - name: Download all debs from GitHub releases
         run: |
           mkdir -p debs
-          curl -sL https://api.github.com/repos/Derix1009/SysiOS6/releases/latest \
-            | jq -r '.assets[]? | select(.name | endswith(".deb")) | "\(.name)\t\(.browser_download_url)"' \
-            | while IFS=$'\t' read -r name url; do
-                [ -n "$url" ] && curl -fSL -o "debs/$name" "$url"
-              done
+          
+          # Список репозиториев, откуда нужно забирать .deb файлы
+          REPOS=("Derix1009/SysiOS6" "Derix1009/MyiOSCountry")
+          
+          for repo in "${REPOS[@]}"; do
+            echo "Checking releases for $repo..."
+            curl -sL "https://api.github.com/repos/$repo/releases/latest" \
+              | jq -r '.assets[]? | select(.name | endswith(".deb")) | "\(.name)\t\(.browser_download_url)"' \
+              | while IFS=$'\t' read -r name url; do
+                  if [ -n "$url" ]; then
+                    echo "Downloading $name from $repo..."
+                    curl -fSL -o "debs/$name" "$url"
+                  fi
+                done
+          done
 
       - name: Generate APT Packages index
         run: |
@@ -40,6 +50,6 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add debs Packages Packages.bz2 Packages.gz
           if ! git diff --cached --quiet; then
-            git commit -m "Update Cydia/APT repo [skip ci]"
+            git commit -m "Update Cydia/APT repo with latest tweaks [skip ci]"
             git push
           fi
